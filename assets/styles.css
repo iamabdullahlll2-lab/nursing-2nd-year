@@ -1,0 +1,63 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;font-size:16px;background:#eefaf6;color:#1f2937;padding-bottom:86px}
+body.dark{background:#111827;color:#f9fafb}body.dark .card,body.dark .panel,body.dark .search,body.dark .unit,body.dark #bottomNav{background:#1f2937;color:#f9fafb;border-color:#374151}body.dark .muted{color:#d1d5db}
+h1,h2,h3,.brand b,.book b,.tile,.btn,.chip,.sectionTitle,.flash{font-family:'Baloo Da 2','Poppins','Hind Siliguri',sans-serif;letter-spacing:.1px}button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
+#app{max-width:980px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{display:flex;gap:11px;align-items:center}.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#0f766e,#06b6d4);box-shadow:0 8px 20px rgba(15,118,110,.35);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}.brand b{font-size:19px;display:block;line-height:1.1}.muted{color:#6b7280;font-size:13px;line-height:1.65}
+.iconBtn{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:9px 13px;font-weight:700}.score{background:#ccfbf1;color:#115e59;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px}
+.hero{border-radius:26px;padding:24px;color:#fff;background:linear-gradient(120deg,#0f766e,#0891b2 55%,#2563eb);box-shadow:0 18px 38px rgba(8,145,178,.32)}.hero h1{margin:0 0 9px;font-size:clamp(27px,5vw,42px);line-height:1.25}.hero p{margin:0;line-height:1.75;opacity:.97}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:13px;text-align:center}.stat b{font-size:22px;display:block}.stat span{font-size:12px}
+.search{width:100%;margin:16px 0;padding:15px 17px;border-radius:16px;border:1px solid #e5e7eb;background:#fff;font-size:15px}
+.card,.panel{border:1px solid #e5e7eb;background:#fff;border-radius:20px;padding:18px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.book{border:0;color:#fff;text-align:left;border-radius:21px;padding:18px;min-height:150px;box-shadow:0 12px 26px rgba(0,0,0,.14)}.book .ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:900;margin-bottom:12px}.book b{font-size:17px;line-height:1.4;display:block}.book span{font-size:13px;opacity:.94;line-height:1.65}
+.tile{border:0;color:#fff;border-radius:18px;padding:17px 10px;font-weight:800;line-height:1.5}.tile small{display:block;font-weight:600;opacity:.92}
+.sectionTitle{font-size:21px;margin:24px 0 12px}.bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#06b6d4,#2563eb);border-radius:99px}
+.unit{width:100%;display:flex;gap:13px;align-items:flex-start;text-align:left;border:1px solid #e5e7eb;background:#fff;border-radius:17px;padding:15px;margin-bottom:10px;color:inherit}.num{flex:0 0 42px;width:42px;height:42px;border-radius:13px;color:#fff;display:grid;place-items:center;font-weight:900}.unit b{line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:1px solid #e5e7eb;background:#fff;color:#374151;border-radius:999px;padding:8px 12px;font-weight:700}.chip.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.btn{border:0;border-radius:14px;padding:13px 17px;color:#fff;background:linear-gradient(120deg,#0f766e,#0891b2);font-weight:800}.btn.secondary{background:#e5e7eb;color:#1f2937}.btn.green{background:linear-gradient(120deg,#059669,#22c55e)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lesson h2{margin-top:22px}.lesson p,.lesson li{line-height:1.85}.callout{border-radius:16px;padding:15px;background:#fef3c7;color:#78350f;line-height:1.75}.danger{background:#fee2e2;color:#7f1d1d}.good{background:#dcfce7;color:#14532d}
+.option{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:15px;border:2px solid #e5e7eb;background:#fff;color:#111827;line-height:1.6}.option.right{border-color:#16a34a;background:#dcfce7}.option.wrong{border-color:#dc2626;background:#fee2e2}
+.modelStage{display:grid;grid-template-columns:1fr 1fr;gap:15px}.modelBox{position:relative;min-height:460px;border-radius:24px;background:radial-gradient(circle at 50% 32%,#ffffff,#e6f7f3 55%,#cfe9f5);border:1px solid #e5e7eb;display:grid;place-items:center;overflow:hidden}
+.organ{font-size:150px;line-height:1;transition:transform .35s;animation:pulse 1.6s infinite;filter:drop-shadow(0 20px 24px rgba(0,0,0,.22))}@keyframes pulse{0%,100%{scale:1}50%{scale:1.05}}
+.partDot{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+input[type=range]{width:100%}table{width:100%;border-collapse:collapse}td,th{padding:11px;border-bottom:1px solid #e5e7eb;text-align:left;line-height:1.6}
+#bottomNav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(980px,calc(100% - 20px));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.96);border:1px solid #e5e7eb;border-radius:20px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.16);z-index:20}
+#bottomNav button{border:0;background:transparent;border-radius:14px;padding:9px 3px;color:#6b7280;font-weight:700;font-size:12px;line-height:1.35}#bottomNav button.active{background:linear-gradient(120deg,#0f766e,#0891b2);color:#fff}
+.flash{min-height:220px;display:grid;place-items:center;text-align:center;font-size:21px;line-height:1.7;background:linear-gradient(135deg,#ccfbf1,#ecfeff,#dbeafe);color:#1f2937}
+@media(max-width:680px){.grid,.modelStage{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:20px}}
+
+/* সুন্দর ফন্ট: পাঠের লেখা বইয়ের মতো serif বাংলায়, সংখ্যা ও ইংরেজি Poppins-এ */
+.lesson p,.lesson li,.callout{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-size:17px}
+.lesson h1{font-size:clamp(24px,4.5vw,34px);line-height:1.35}.lesson h2{font-size:21px;color:#0f766e}body.dark .lesson h2{color:#5eead4}
+.stat b,.num,.score,.partDot,td b{font-family:'Poppins','Hind Siliguri',sans-serif}
+.hero h1{font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+.book b{font-size:18px}.tile{font-size:15px}.unit b{font-family:'Baloo Da 2','Poppins','Hind Siliguri',sans-serif;font-size:15.5px}
+#bottomNav button{font-family:'Baloo Da 2','Poppins','Hind Siliguri',sans-serif;font-size:12.5px}
+.search{font-family:'Hind Siliguri',sans-serif}
+
+.heroBadge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 13px;font-weight:800;font-size:13px;margin-bottom:13px}
+.book .ic{font-size:23px}
+
+#organCanvas{width:100%;height:460px;display:block;touch-action:none;cursor:grab}#organCanvas:active{cursor:grabbing}
+.modelHint{position:absolute;left:14px;bottom:12px;background:rgba(15,118,110,.92);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;pointer-events:none}
+
+/* বইয়ের পৃষ্ঠার মতো পাঠ */
+.bookPage{background:#fffdf4;border:1px solid #eadfc4;box-shadow:0 14px 34px rgba(120,90,20,.12);padding:30px clamp(18px,4vw,44px)}
+body.dark .bookPage{background:#1f2937}
+.chapterBanner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(120deg,#0f766e,#0891b2);color:#fff;border-radius:14px;padding:12px 16px;font-family:'Baloo Da 2','Poppins','Hind Siliguri',sans-serif}
+.bookPage h1{text-align:center;margin:20px 0 6px}
+.bookPage .muted{text-align:center}
+.bookRule{border:0;border-top:3px double #0f766e;margin:16px 0 20px}
+.bookPage p{text-align:justify}
+.bookPage h2{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d9e8e2;padding-bottom:6px}
+.secNo{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:15px;font-family:'Poppins',sans-serif}
+.bookPage table{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
+body.dark .bookPage table{background:#111827}
+.bookPage td:first-child{width:38%;color:#0f766e}
+.svgPart{cursor:pointer;transition:opacity .25s}
+.svgPart.dim{opacity:.32}
+.svgPart.on{filter:drop-shadow(0 0 7px rgba(15,118,110,.85))}
+.svgPart.on .svgBadge circle{fill:#d97706}
+#organCanvas{touch-action:none}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips.scroll .chip{flex:0 0 auto}
+.svgPart.dim{opacity:.45}
