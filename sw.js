@@ -1,4 +1,4 @@
-const CACHE='nursing-2nd-year-v18';
+const CACHE='nursing-2nd-year-v20';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./assets/styles.css','./assets/data.js','./assets/anatomy.js','./assets/lessons-med-1.js','./assets/lessons-med-2.js','./assets/lessons-med-3.js','./assets/lessons-med-4.js','./assets/lessons-pharm.js','./assets/lessons-nutri.js','./assets/lessons-comm.js','./assets/lessons-pedia.js','./assets/questions.js','./assets/sqeq.js','./assets/lab-a.js','./assets/lab-b.js','./assets/lab-c.js','./assets/app.js','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
