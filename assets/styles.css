@@ -1,4 +1,4 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;font-size:16px;background:#eefaf6;color:#1f2937;padding-bottom:86px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;font-size:16px;background:#eefaf6;color:#1f2937;padding-bottom:86px}
 body.dark{background:#111827;color:#f9fafb}body.dark .card,body.dark .panel,body.dark .search,body.dark .unit,body.dark #bottomNav{background:#1f2937;color:#f9fafb;border-color:#374151}body.dark .muted{color:#d1d5db}
 h1,h2,h3,.brand b,.book b,.tile,.btn,.chip,.sectionTitle,.flash{font-family:'Baloo Da 2','Poppins','Hind Siliguri',sans-serif;letter-spacing:.1px}button{font-family:inherit;cursor:pointer}input,select{font-family:inherit}
 #app{max-width:980px;margin:0 auto;padding:16px}
@@ -28,7 +28,7 @@ input[type=range]{width:100%}table{width:100%;border-collapse:collapse}td,th{pad
 /* সুন্দর ফন্ট: পাঠের লেখা বইয়ের মতো serif বাংলায়, সংখ্যা ও ইংরেজি Poppins-এ */
 .lesson p,.lesson li,.callout{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-size:17px}
 .lesson h1{font-size:clamp(24px,4.5vw,34px);line-height:1.35}.lesson h2{font-size:21px;color:#0f766e}body.dark .lesson h2{color:#5eead4}
-.stat b,.num,.score,.partDot,td b{font-family:'Poppins','Hind Siliguri',sans-serif}
+.stat b,.num,.score,.partDot,td b{font-family:'Baloo Da 2','Hind Siliguri',sans-serif}
 .hero h1{font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.18)}
 .book b{font-size:18px}.tile{font-size:15px}.unit b{font-family:'Baloo Da 2','Poppins','Hind Siliguri',sans-serif;font-size:15.5px}
 #bottomNav button{font-family:'Baloo Da 2','Poppins','Hind Siliguri',sans-serif;font-size:12.5px}
@@ -49,7 +49,7 @@ body.dark .bookPage{background:#1f2937}
 .bookRule{border:0;border-top:3px double #0f766e;margin:16px 0 20px}
 .bookPage p{text-align:justify}
 .bookPage h2{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d9e8e2;padding-bottom:6px}
-.secNo{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:15px;font-family:'Poppins',sans-serif}
+.secNo{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:15px;font-family:'Baloo Da 2','Hind Siliguri',sans-serif}
 .bookPage table{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
 body.dark .bookPage table{background:#111827}
 .bookPage td:first-child{width:38%;color:#0f766e}
@@ -61,3 +61,17 @@ body.dark .bookPage table{background:#111827}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .chips.scroll .chip{flex:0 0 auto}
 .svgPart.dim{opacity:.45}
+.labHit{fill:rgba(0,0,0,0);pointer-events:all;cursor:pointer}
+.svgPart{cursor:pointer}
+.svgPart.dim{opacity:.5}
+.installBanner{position:fixed;left:12px;right:12px;bottom:86px;z-index:999;max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #0f766e;border-radius:20px;padding:14px;box-shadow:0 18px 44px rgba(2,44,34,.35);transform:translateY(24px);opacity:0;transition:transform .35s,opacity .35s;font-family:'Hind Siliguri',sans-serif}
+.installBanner.show{transform:translateY(0);opacity:1}
+.installIcon{width:56px;height:56px;border-radius:14px;flex:0 0 auto}
+.installText{flex:1;display:flex;flex-direction:column;gap:2px;color:#134e4a}
+.installText b{font-size:16.5px;line-height:1.35}
+.installText span{font-size:13.5px;line-height:1.5;color:#3f6212}
+.installBtns{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.installBtns .btn{padding:10px 14px;font-size:15px;white-space:nowrap}
+body.dark .installBanner{background:#111827;border-color:#2dd4bf}
+body.dark .installText{color:#ccfbf1}
+body.dark .installText span{color:#a7f3d0}

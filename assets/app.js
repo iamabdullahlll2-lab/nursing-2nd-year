@@ -25,7 +25,7 @@ function home(){
  ${[['MCQ','True/False + Best Answer','#0f766e','mcq'],['SQ Practice','৫ নম্বরের উত্তর','#0891b2','sq'],['EQ Practice','১০ নম্বরের বড় উত্তর','#2563eb','eq'],['Viva','মৌখিক প্রশ্ন','#059669','viva'],['Flashcard','দ্রুত রিভিশন','#65a30d','flash'],['Exam Mode','সময় ধরে মডেল টেস্ট','#e11d48','exam']].map(x=>`<button class="tile" style="background:${x[2]}" onclick="go('practice',{mode:'${x[3]}'})">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>
  <h2 class="sectionTitle">Question Bank ২০২১–২০২৫</h2><div class="card" style="background:linear-gradient(120deg,#042f2e,#0f766e,#0369a1);color:#fff"><b>বছর ও বিষয় ধরে প্রশ্ন অনুশীলন</b><p style="line-height:1.75">প্রতিটি প্রশ্নে উত্তর থাকবে। MCQ True/False-এর প্রতিটি অপশনের বাংলা ব্যাখ্যা থাকবে। আসল প্রশ্ন যাচাই করা হলে বছরসহ ট্যাগ থাকবে, অনুশীলন প্রশ্নে আলাদা ট্যাগ থাকবে।</p><button class="btn green" onclick="go('qbank')">Question Bank খোলো</button></div>
  <h2 class="sectionTitle">আরও সুবিধা</h2><div class="grid3">
- ${[['Voice','পাঠ শুনে শেখো','voice'],['Routine','পড়ার রুটিন','routine'],['Suggestion','গুরুত্বপূর্ণ টপিক','suggestion'],['Normal Values','স্বাভাবিক মান','normal'],['Abbreviation','সংক্ষেপের পূর্ণরূপ','abbr'],['Dose Calculator','ওষুধের হিসাব','dose'],['BMI Calculator','পুষ্টির হিসাব','bmi'],['Mistake Notebook','ভুলগুলো আবার পড়ো','mistakes'],['Offline PWA','ইন্টারনেট ছাড়াও চলবে','offline']].map(x=>`<button class="tile" style="background:linear-gradient(135deg,#0f766e,#155e75)" onclick="go('tools',{tool:'${x[2]}'})">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`;
+ ${[['Routine','পড়ার রুটিন','routine'],['Suggestion','গুরুত্বপূর্ণ টপিক','suggestion'],['Normal Values','স্বাভাবিক মান','normal'],['Abbreviation','সংক্ষেপের পূর্ণরূপ','abbr'],['Dose Calculator','ওষুধের হিসাব','dose'],['BMI Calculator','পুষ্টির হিসাব','bmi'],['Mistake Notebook','ভুলগুলো আবার পড়ো','mistakes']].map(x=>`<button class="tile" style="background:linear-gradient(135deg,#0f766e,#155e75)" onclick="go('tools',{tool:'${x[2]}'})">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`;
 }
 function searchUnits(q){q=q.trim().toLowerCase();const box=$('#searchResults');if(!q){box.innerHTML='';return}let hits=[];D.courses.forEach(c=>c.units.forEach((u,i)=>{if((c.name+' '+u).toLowerCase().includes(q))hits.push({c,u,i})}));box.innerHTML=hits.length?`<div class="card"><b>খোঁজার ফলাফল</b>${hits.slice(0,12).map(h=>`<button class="unit" onclick="go('lesson',{course:'${h.c.id}',unit:${h.i}})"><span class="num" style="background:${h.c.solid}">${h.i+1}</span><span><b>${esc(h.u)}</b><br><span class="muted">${h.c.name}</span></span></button>`).join('')}</div>`:`<div class="card">কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজো।</div>`}
 function courseView(){const c=course(view.course);return `${header()}<button class="btn secondary" onclick="go('home')">← হোম</button>
@@ -75,7 +75,7 @@ function labPanelHTML(){const m=D.models.find(x=>x.id===modelId),p=m.parts[partI
  <div class="row" style="margin-top:14px"><button class="btn secondary" onclick="selectPart(${partIndex-1})">← আগের ধাপ</button><button class="btn" onclick="selectPart(${partIndex+1})">${partIndex===m.parts.length-1?'আবার শুরু থেকে ↺':'পরের ধাপ →'}</button><button class="btn green" onclick="quizPart()">Quiz Mode</button></div>
  <div id="quizMsg" style="margin-top:12px;line-height:1.7"></div>`}
 function labView(){const m=D.models.find(x=>x.id===modelId);
- const stage=`<div class="modelBox" style="min-height:0;padding:10px"><div id="svgStage" style="width:100%;max-width:430px;overflow:hidden;touch-action:none;cursor:grab"><div id="svgZoom" style="transform-origin:0 0">${window.LAB2D[modelId]()}</div></div>
+ const stage=`<div class="modelBox" style="min-height:0;padding:10px 10px 58px"><div id="svgStage" style="width:100%;max-width:430px;overflow:hidden;touch-action:none;cursor:grab"><div id="svgZoom" style="transform-origin:0 0">${window.LAB2D[modelId]()}</div></div>
  <div style="position:absolute;right:10px;bottom:44px;display:flex;gap:6px">
  <button aria-label="Zoom in" onclick="labZoom(1.3)" style="width:38px;height:38px;border:0;border-radius:12px;background:rgba(15,118,110,.92);color:#fff;font-size:20px;font-weight:800">+</button>
  <button aria-label="Zoom out" onclick="labZoom(0.77)" style="width:38px;height:38px;border:0;border-radius:12px;background:rgba(15,118,110,.92);color:#fff;font-size:20px;font-weight:800">−</button>
@@ -93,9 +93,22 @@ function labInitPan(){const st=document.getElementById('svgStage');if(!st)return
  let drag=null,moved=false;
  st.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,lx:labX,ly:labY};moved=false;st.setPointerCapture(e.pointerId)});
  st.addEventListener('pointermove',e=>{if(!drag||labScale<=1)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;labX=drag.lx+dx;labY=drag.ly+dy;labApplyZoom()});
- st.addEventListener('pointerup',()=>{drag=null});
+ st.addEventListener('pointerup',e=>{const wasDrag=moved;drag=null;
+  if(!wasDrag){const el=document.elementFromPoint(e.clientX,e.clientY);const g=el&&el.closest?el.closest('.svgPart,.labHit'):null;
+   if(g)selectPart(+g.dataset.part)}});
  st.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
  st.addEventListener('wheel',e=>{e.preventDefault();labZoom(e.deltaY<0?1.15:0.87)},{passive:false});}
+function labAddHits(){const svg=document.querySelector('#svgStage svg');if(!svg)return;
+ const NS='http://www.w3.org/2000/svg';const layer=document.createElementNS(NS,'g');layer.setAttribute('class','labHits');
+ const seen={};
+ document.querySelectorAll('#svgStage .svgPart').forEach(g=>{
+  const part=g.dataset.part;if(seen[part])return;seen[part]=1;
+  const c=g.querySelector('.svgBadge circle');if(!c)return;
+  const hit=document.createElementNS(NS,'circle');
+  hit.setAttribute('cx',c.getAttribute('cx'));hit.setAttribute('cy',c.getAttribute('cy'));
+  hit.setAttribute('r','34');hit.setAttribute('class','labHit');hit.dataset.part=part;
+  layer.appendChild(hit);});
+ svg.appendChild(layer);}
 function refreshLabHighlight(){const m=D.models.find(x=>x.id===modelId);
  document.querySelectorAll('#labTiles .tile').forEach((t,i)=>{t.style.background=i===partIndex?'#0f766e':m.color});
  {document.querySelectorAll('#svgStage .svgPart').forEach(g=>{const on=+g.dataset.part===partIndex;g.classList.toggle('on',on);g.classList.toggle('dim',!on)})}
@@ -137,11 +150,30 @@ function experimentsView(){return `${header()}<h1>Experiment ও Lab Practice</h
  window.EXPERIMENTS.map((e,i)=>`<div class="panel" style="margin-bottom:14px"><span class="score">${esc(e.unit)}</span><h2>${i+1}. ${esc(e.title)}</h2><p><b>উদ্দেশ্য:</b> ${esc(e.aim)}</p><h3>প্রয়োজনীয় জিনিস</h3><ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>ধাপে ধাপে procedure</h3><ol>${e.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="callout danger"><b>সতর্কতা:</b><ul>${e.caution.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}
 
 let deferredInstall=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('installBtn');if(b){b.disabled=false;b.textContent='📲 অ্যাপ ইনস্টল করো'}const m=document.getElementById('installMsg');if(m)m.textContent='ইনস্টল করা যাবে — বোতামে চাপ দাও।'});
-window.addEventListener('appinstalled',()=>{deferredInstall=null;const m=document.getElementById('installMsg');if(m)m.textContent='✅ অ্যাপ ইনস্টল হয়ে গেছে। এখন অফলাইনেও চলবে।'});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('installBtn');if(b){b.disabled=false;b.textContent='📲 অ্যাপ ইনস্টল করো'}const m=document.getElementById('installMsg');if(m)m.textContent='ইনস্টল করা যাবে — বোতামে চাপ দাও।';setTimeout(()=>showInstallBanner(false),1200)});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;try{localStorage.setItem('nursingInstallDone','1')}catch(e){}hideInstallBanner();const m=document.getElementById('installMsg');if(m)m.textContent='✅ অ্যাপ ইনস্টল হয়ে গেছে। এখন অফলাইনেও চলবে।'});
 function installApp(){const m=document.getElementById('installMsg');
  if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(r=>{if(m)m.textContent=r.outcome==='accepted'?'✅ ইনস্টল শুরু হয়েছে।':'ইনস্টল বাতিল হয়েছে। পরে আবার চেষ্টা করতে পারো।';deferredInstall=null});return}
  if(m)m.innerHTML='এই ব্রাউজারে সরাসরি ইনস্টল বোতাম আসেনি। ব্রাউজারের মেনু (⋮) খুলে <b>“Install app”</b> বা <b>“Add to Home screen”</b> বেছে নাও। iPhone-এ Safari-র Share বোতাম থেকে <b>“Add to Home Screen”</b> দাও।';}
+/* ইনস্টল ব্যানার — ওয়েবসাইটে ঢুকলেই আসে, "পরে" দিলে ৭ দিন আসে না */
+function installDismissed(){try{const t=+localStorage.getItem('nursingInstallLater')||0;return Date.now()-t<7*24*60*60*1000}catch(e){return false}}
+function isStandalone(){return window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function hideInstallBanner(){const b=document.getElementById('installBanner');if(b)b.remove()}
+function dismissInstall(){try{localStorage.setItem('nursingInstallLater',String(Date.now()))}catch(e){}hideInstallBanner()}
+function showInstallBanner(ios){
+ if(isStandalone()||installDismissed())return;
+ try{if(localStorage.getItem('nursingInstallDone'))return}catch(e){}
+ if(document.getElementById('installBanner'))return;
+ const b=document.createElement('div');b.id='installBanner';b.className='installBanner';b.setAttribute('role','dialog');b.setAttribute('aria-label','অ্যাপ ইনস্টল করো');
+ b.innerHTML=`<img src="assets/icon-192.png" alt="" class="installIcon">
+  <div class="installText"><b>Nursing 2nd Year অ্যাপ ইনস্টল করো</b>
+  <span>${ios?'Safari-র Share বোতামে চাপ দিয়ে “Add to Home Screen” বেছে নাও — তাহলেই ফোনে অ্যাপের মতো চলবে, অফলাইনেও।':'ফোনে ইনস্টল করলে হোম স্ক্রিন থেকে এক ট্যাপে খুলবে, ইন্টারনেট ছাড়াও চলবে।'}</span></div>
+  <div class="installBtns">${ios?'':'<button class="btn installGo" onclick="installFromBanner()">ইনস্টল করো</button>'}<button class="btn secondary installLater" onclick="dismissInstall()">পরে</button></div>`;
+ document.body.appendChild(b);
+ requestAnimationFrame(()=>b.classList.add('show'));}
+function installFromBanner(){hideInstallBanner();installApp()}
+window.addEventListener('load',()=>{if(isIOS()&&!isStandalone())setTimeout(()=>showInstallBanner(true),1500)});
 function suggestionHTML(){
  const sq=window.SQEQ||[];
  const byCourse=D.courses.map(c=>({c,sq:sq.filter(x=>x.course===c.id).length,q:D.questions.filter(x=>x.course===c.id).length})).sort((a,b)=>b.c.marks-a.c.marks);
@@ -182,8 +214,8 @@ function routineHTML(){const list=routineList();
 }
 function addRoutine(){const t=document.getElementById('routineTime').value.trim(),k=document.getElementById('routineTask').value.trim();
  if(!t||!k){document.getElementById('routineMsg').textContent='সময় ও কাজ দুটোই লেখো।';return}
- routineList().push({time:t,task:k});save();render();scrollToTool('routine')}
-function deleteRoutine(i){routineList().splice(i,1);save();render();scrollToTool('routine')}
+ routineList().push({time:t,task:k});save();render()}
+function deleteRoutine(i){routineList().splice(i,1);save();render()}
 function offlineHTML(){const online=navigator.onLine;
  return `<p class="muted">অ্যাপ ইনস্টল করলে হোম স্ক্রিন থেকে খুলবে এবং ইন্টারনেট ছাড়াও পাঠ, ডায়াগ্রাম ও অনুশীলন চলবে।</p>
  <p><b>এখনকার অবস্থা:</b> ${online?'🟢 অনলাইন আছো':'🔴 অফলাইন আছো — তবু অ্যাপ চলছে মানেই অফলাইন কাজ করছে ✅'}</p>
@@ -194,18 +226,20 @@ function scrollToTool(id){const el=document.getElementById('tool-'+id);if(!el)re
  el.scrollIntoView({behavior:'smooth',block:'start'});
  el.style.outline='3px solid #22c55e';el.style.outlineOffset='3px';
  setTimeout(()=>{el.style.outline='';el.style.outlineOffset=''},2200);}
-function toolsView(){return `${header()}<h1>পড়াশোনার টুলস</h1>
-<div class="grid">
-<div class="panel" id="tool-voice"><h2>Voice — পাঠ শুনে শেখো</h2>${voiceHTML()}</div>
-<div class="panel" id="tool-routine"><h2>Routine — পড়ার রুটিন</h2>${routineHTML()}</div>
-<div class="panel" id="tool-suggestion" style="grid-column:1/-1"><h2>Suggestion — গুরুত্বপূর্ণ টপিক</h2>${suggestionHTML()}</div>
-<div class="panel" id="tool-normal"><h2>Normal Values</h2><table>${D.normalValues.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table></div>
-<div class="panel" id="tool-abbr"><h2>Abbreviation</h2><table>${D.abbreviations.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table></div>
-<div class="panel" id="tool-dose"><h2>Dose Calculator</h2><p class="muted">Ordered dose ÷ Available dose × Volume</p><label>Ordered dose <input class="search" id="ordered" type="number" value="250"></label><label>Available dose <input class="search" id="available" type="number" value="500"></label><label>Volume (ml) <input class="search" id="volume" type="number" value="5"></label><button class="btn" onclick="calcDose()">হিসাব করো</button><p id="doseResult" style="font-weight:800"></p></div>
-<div class="panel" id="tool-bmi"><h2>BMI Calculator</h2><label>ওজন (kg) <input class="search" id="weight" type="number" value="60"></label><label>উচ্চতা (cm) <input class="search" id="height" type="number" value="160"></label><button class="btn" onclick="calcBMI()">BMI দেখো</button><p id="bmiResult" style="font-weight:800"></p></div>
-<div class="panel" id="tool-mistakes"><h2>Mistake Notebook</h2>${state.mistakes.length?state.mistakes.map(id=>{const q=D.questions.find(x=>x.id===id);return q?`<button class="unit" onclick="openQuestion('${q.id}')"><span class="num" style="background:#dc2626">!</span><span><b>${esc(q.q)}</b><br><span class="muted">আবার অনুশীলন করো</span></span></button>`:''}).join(''):'<p class="muted">এখনো কোনো ভুল জমা হয়নি। অনুশীলনে ভুল হলে এখানে আসবে।</p>'}</div>
-<div class="panel" id="tool-offline"><h2>Offline PWA — ইনস্টল ও অফলাইন</h2>${offlineHTML()}</div>
-</div>`}
+function toolTiles(){return [['Routine','পড়ার রুটিন','routine'],['Suggestion','গুরুত্বপূর্ণ টপিক','suggestion'],['Normal Values','স্বাভাবিক মান','normal'],['Abbreviation','সংক্ষেপের পূর্ণরূপ','abbr'],['Dose Calculator','ওষুধের হিসাব','dose'],['BMI Calculator','পুষ্টির হিসাব','bmi'],['Mistake Notebook','ভুলগুলো আবার পড়ো','mistakes']]}
+function toolPanel(id){
+ if(id==='routine')return `<div class="panel" id="tool-routine"><h2>Routine — পড়ার রুটিন</h2>${routineHTML()}</div>`;
+ if(id==='suggestion')return `<div class="panel" id="tool-suggestion"><h2>Suggestion — গুরুত্বপূর্ণ টপিক</h2>${suggestionHTML()}</div>`;
+ if(id==='normal')return `<div class="panel" id="tool-normal"><h2>Normal Values</h2><table>${D.normalValues.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table></div>`;
+ if(id==='abbr')return `<div class="panel" id="tool-abbr"><h2>Abbreviation</h2><table>${D.abbreviations.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table></div>`;
+ if(id==='dose')return `<div class="panel" id="tool-dose"><h2>Dose Calculator</h2><p class="muted">Ordered dose ÷ Available dose × Volume</p><label>Ordered dose <input class="search" id="ordered" type="number" value="250"></label><label>Available dose <input class="search" id="available" type="number" value="500"></label><label>Volume (ml) <input class="search" id="volume" type="number" value="5"></label><button class="btn" onclick="calcDose()">হিসাব করো</button><p id="doseResult" style="font-weight:800"></p></div>`;
+ if(id==='bmi')return `<div class="panel" id="tool-bmi"><h2>BMI Calculator</h2><label>ওজন (kg) <input class="search" id="weight" type="number" value="60"></label><label>উচ্চতা (cm) <input class="search" id="height" type="number" value="160"></label><button class="btn" onclick="calcBMI()">BMI দেখো</button><p id="bmiResult" style="font-weight:800"></p></div>`;
+ if(id==='mistakes')return `<div class="panel" id="tool-mistakes"><h2>Mistake Notebook</h2>${state.mistakes.length?state.mistakes.map(mid=>{const q=D.questions.find(x=>x.id===mid);return q?`<button class="unit" onclick="openQuestion('${q.id}')"><span class="num" style="background:#dc2626">!</span><span><b>${esc(q.q)}</b><br><span class="muted">আবার অনুশীলন করো</span></span></button>`:''}).join(''):'<p class="muted">এখনো কোনো ভুল জমা হয়নি। অনুশীলনে ভুল হলে এখানে আসবে।</p>'}</div>`;
+ return '';}
+function toolsView(){
+ const t=view.tool;
+ if(t&&toolPanel(t))return `${header()}<button class="btn secondary" onclick="go('tools')">← সব সুবিধা</button><h1>পড়াশোনার টুলস</h1>${toolPanel(t)}`;
+ return `${header()}<button class="btn secondary" onclick="go('home')">← হোম</button><h1>আরও সুবিধা</h1><div class="grid3">${toolTiles().map(x=>`<button class="tile" style="background:linear-gradient(135deg,#0f766e,#155e75)" onclick="go('tools',{tool:'${x[2]}'})">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`;}
 function calcDose(){const o=+$('#ordered').value,a=+$('#available').value,v=+$('#volume').value;$('#doseResult').textContent=(o>0&&a>0&&v>0)?`দিতে হবে: ${(o/a*v).toFixed(2)} ml (একই এককে dose থাকতে হবে)`:'সব ঘরে শূন্যের বেশি সঠিক সংখ্যা দাও'}
 function calcBMI(){const w=+$('#weight').value,h=+$('#height').value/100;if(!(w>0&&h>0)){$('#bmiResult').textContent='ওজন ও উচ্চতায় শূন্যের বেশি সঠিক সংখ্যা দাও';return}const b=w/(h*h);$('#bmiResult').textContent=`BMI: ${b.toFixed(1)} (${b<18.5?'কম ওজন':b<25?'স্বাভাবিক':b<30?'বেশি ওজন':'স্থূলতা'}) — দক্ষিণ এশীয়দের ঝুঁকি তুলনামূলক কম BMI-তেও বাড়তে পারে`}
 function profileView(){const pct=Math.round(doneCount()/totalUnits()*100);return `${header()}<h1>আমার অগ্রগতি</h1><div class="card"><b>${doneCount()} / ${totalUnits()} ইউনিট শেষ (${pct}%)</b><div class="bar"><i style="width:${pct}%"></i></div><p class="muted">Score: ${state.score} · ভুলের খাতায় ${state.mistakes.length}টি প্রশ্ন · Bookmark ${Object.values(state.bookmarks).filter(Boolean).length}টি</p><button class="btn" onclick="go('practice',{mode:'exam'})">Exam Mode শুরু করো</button></div>
@@ -213,8 +247,7 @@ function profileView(){const pct=Math.round(doneCount()/totalUnits()*100);return
 function render(){save();const app=$('#app');
  app.innerHTML=view.name==='home'?home():view.name==='course'?courseView():view.name==='lesson'?lessonView():view.name==='lab'?labView():view.name==='practice'?practiceView():view.name==='qbank'?qbankView():view.name==='experiments'?experimentsView():view.name==='tools'?toolsView():profileView();
  const nav=[['home','Home','হোম'],['books','Books','বই'],['lab','Anatomy Lab','ডায়াগ্রাম'],['practice','Practice','অনুশীলন'],['profile','Profile','অগ্রগতি']];
- if(view.name==='tools'&&view.tool)setTimeout(()=>scrollToTool(view.tool),60);
- if(view.name==='lab'){refreshLabHighlight();labInitPan();document.querySelectorAll('#svgStage .svgPart').forEach(g=>g.addEventListener('click',()=>selectPart(+g.dataset.part)))}
+ if(view.name==='lab'){refreshLabHighlight();labInitPan();labAddHits()}
  $('#bottomNav').innerHTML=nav.map(n=>`<button class="${view.name===n[0]||(n[0]==='books'&&['course','lesson'].includes(view.name))?'active':''}" onclick="${n[0]==='books'?"go('home')":n[0]==='practice'?"go('practice',{mode:'mcq'})":`go('${n[0]}')`}">${n[1]}<br>${n[2]}</button>`).join('');
 }
 render();

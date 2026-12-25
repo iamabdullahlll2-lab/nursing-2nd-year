@@ -3,18 +3,18 @@
 (function(){
 'use strict';
 var FONT="font-family:'Hind Siliguri',sans-serif";
-function badge(x,y,n){return '<g class="svgBadge"><circle cx="'+x+'" cy="'+y+'" r="13" fill="#0f766e" stroke="#fff" stroke-width="3"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="'+FONT+'">'+n+'</text></g>';}
+function badge(x,y,n){return '<g class="svgBadge"><circle cx="'+x+'" cy="'+(y+2)+'" r="15" fill="#134e4a" opacity=".28"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="#0f766e" stroke="#fff" stroke-width="3.5"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" style="'+FONT+'">'+n+'</text></g>';}
 function lab(x,y,bn,en,anchor){anchor=anchor||'start';
-  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="15" font-weight="700" fill="#263238" style="'+FONT+';paint-order:stroke" stroke="#fbf7ef" stroke-width="3.5">'+bn+
-  '<tspan x="'+x+'" dy="16" font-size="12.5" font-weight="600" fill="#546e7a">'+en+'</tspan></text>';}
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="16" font-weight="800" fill="#1c2b33" style="'+FONT+';paint-order:stroke" stroke="#fdf9f0" stroke-width="4.5">'+bn+
+  '<tspan x="'+x+'" dy="17" font-size="12.5" font-weight="700" fill="#455a64">'+en+'</tspan></text>';}
 function labS(x,y,bn,en,anchor){anchor=anchor||'start';
-  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="13.5" font-weight="700" fill="#263238" style="'+FONT+'">'+bn+
-  '<tspan x="'+x+'" dy="14" font-size="11" font-weight="600" fill="#607d8b">'+en+'</tspan></text>';}
-function leader(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" fill="none" stroke="#78909c" stroke-width="1.3"/><circle cx="'+x2+'" cy="'+y2+'" r="2.6" fill="#546e7a"/>';}
-function anno(x,y,t,anchor,size){anchor=anchor||'start';size=size||11.5;
-  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="600" fill="#607d8b" style="'+FONT+';paint-order:stroke" stroke="#fbf7ef" stroke-width="3">'+t+'</text>';}
-function svgOpen(label){return '<svg viewBox="0 0 400 520" style="width:100%;height:auto;display:block" role="img" aria-label="'+label+'"><rect x="0" y="0" width="400" height="520" fill="#fbf7ef"/>';}
-function panel(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" fill="#fffdf8" stroke="#d8cfc0" stroke-width="1.4"/>';}
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="15" font-weight="800" fill="#1c2b33" style="'+FONT+';paint-order:stroke" stroke="#fffdf8" stroke-width="4">'+bn+
+  '<tspan x="'+x+'" dy="15" font-size="12" font-weight="700" fill="#455a64">'+en+'</tspan></text>';}
+function leader(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" fill="none" stroke="#fdf9f0" stroke-width="4.6" stroke-linecap="round"/><path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" fill="none" stroke="#37474f" stroke-width="2.3" stroke-linecap="round"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="#b91c1c" stroke="#fff" stroke-width="1.6"/>';}
+function anno(x,y,t,anchor,size){anchor=anchor||'start';size=Math.max(size||12.5,12);
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="700" fill="#37474f" style="'+FONT+';paint-order:stroke" stroke="#fdf9f0" stroke-width="3.6">'+t+'</text>';}
+function svgOpen(label){return '<svg viewBox="0 0 400 520" style="width:100%;height:auto;display:block" role="img" aria-label="'+label+'"><defs><linearGradient id="lb-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdf8ec"/><stop offset="100%" stop-color="#f6ead2"/></linearGradient></defs><rect x="0" y="0" width="400" height="520" fill="url(#lb-bg)"/>';}
+function panel(x,y,w,h){return '<rect x="'+(x+2)+'" y="'+(y+3)+'" width="'+w+'" height="'+h+'" rx="13" fill="#d9c8a6" opacity=".45"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="13" fill="#fffdf8" stroke="#c3b08a" stroke-width="1.8"/>';}
 function stipple(x,y,w,h,n,color,op,r,seed){var s='',i,px,py;
   for(i=0;i<n;i++){px=x+((Math.sin(seed+i*12.9898)*43758.5453)%1+1)%1*w;py=y+((Math.sin(seed*3+i*78.233)*12543.21)%1+1)%1*h;
     s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+r+'" fill="'+color+'" opacity="'+op+'"/>';}
@@ -56,8 +56,8 @@ function cprSVG(){
     '<path d="'+highlight+'" fill="none" stroke="#f0bc82" stroke-width="5" stroke-linecap="round" opacity=".45"/>'+
     '<path d="'+cuffPts+'" fill="'+cuffFill+'" stroke="#fffdf8" stroke-width="6" stroke-linejoin="round"/>'+
     '<path d="'+cuffPts+'" fill="'+cuffFill+'" stroke="#083f3a" stroke-width="2.4" stroke-linejoin="round"/>';}
-  var arms=forearm('M102 98 L134 82 L186 192 L162 204Z','cp-armL','M99 100 L137 80 L144 99 L107 117Z','#0f766e','M119 97 L169 196')+
-    forearm('M298 98 L266 82 L214 192 L238 204Z','cp-armR','M301 100 L263 80 L256 99 L293 117Z','#115e59','M281 97 L231 196');
+  var arms=forearm('M104 102 C116 93 127 86 136 83 C154 118 172 156 188 190 C183 199 171 205 160 207 C142 173 122 136 104 102Z','cp-armL','M98 104 C111 95 125 87 138 81 C143 88 146 95 148 101 C135 108 121 115 108 121 C104 115 101 109 98 104Z','#0f766e','M120 100 C136 132 154 166 170 196')+
+    forearm('M296 102 C284 93 273 86 264 83 C246 118 228 156 212 190 C217 199 229 205 240 207 C258 173 278 136 296 102Z','cp-armR','M302 104 C289 95 275 87 262 81 C257 88 254 95 252 101 C265 108 279 115 292 121 C296 115 299 109 302 104Z','#115e59','M280 100 C264 132 246 166 230 196');
   var pressArrow='<path d="M194 126 L206 126 L206 154 L215 154 L200 177 L185 154 L194 154Z" fill="#dc2626" stroke="#fffdf8" stroke-width="3.5" stroke-linejoin="round"/>';
   // Stacked palms: heel of the bottom palm centred on the lower sternum (198,218),
   // back of the top hand over it.
@@ -73,7 +73,10 @@ function cprSVG(){
     '<path d="M198 183 L198 191 M198 245 L198 253 M163 218 L171 218 M225 218 L233 218" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>'+
     '<circle cx="198" cy="218" r="4.6" fill="#dc2626" stroke="#fffdf8" stroke-width="1.8"/>';
   var main=
-  '<ellipse cx="200" cy="258" rx="138" ry="14" fill="#e7dcc8" opacity=".8"/>'+
+  '<rect x="46" y="86" width="308" height="188" rx="20" fill="#99d5cf" opacity=".5"/>'+
+  '<rect x="46" y="86" width="308" height="188" rx="20" fill="none" stroke="#0f766e" stroke-width="2.4" opacity=".55"/>'+
+  '<path d="M46 240 L354 240" stroke="#0f766e" stroke-width="2" opacity=".3"/>'+
+  '<ellipse cx="200" cy="262" rx="138" ry="12" fill="#7c4a2d" opacity=".22"/>'+
   // patient head / neck / torso (supine, viewed from front-above)
   '<path d="M186 78 L186 108 C186 120 214 120 214 108 L214 78 C206 88 194 88 186 78Z" fill="url(#cp-skinD)"/>'+
   '<ellipse cx="200" cy="52" rx="33" ry="39" fill="url(#cp-skin)"/>'+
@@ -83,7 +86,7 @@ function cprSVG(){
   '<path d="M179 47 Q187 44 195 47 M205 47 Q213 44 221 47" fill="none" stroke="#4a382a" stroke-width="2.4" stroke-linecap="round"/>'+
   '<path d="M200 56 C197 64 196 68 199 71 C201 73 205 72 206 70" fill="none" stroke="#a9744f" stroke-width="1.8" stroke-linecap="round"/>'+
   '<path d="M189 81 Q200 86 211 81" fill="none" stroke="#9c5b4a" stroke-width="2.6" stroke-linecap="round"/>'+
-  '<path d="M112 104 C82 116 66 146 69 196 L75 264 L325 264 L331 196 C334 146 318 116 288 104 C262 94 236 96 219 108 C208 116 192 116 181 108 C164 96 138 94 112 104Z" fill="url(#cp-skin)" stroke="#a9744f" stroke-width="1.4"/>'+
+  '<path d="M112 104 C82 116 66 146 69 196 L75 264 L325 264 L331 196 C334 146 318 116 288 104 C262 94 236 96 219 108 C208 116 192 116 181 108 C164 96 138 94 112 104Z" fill="url(#cp-skin)" stroke="#7c4a2d" stroke-width="2.4"/>'+
   '<path d="M112 104 C82 116 66 146 69 196 L75 264 L96 264 C86 210 88 150 112 104Z" fill="#000" opacity=".05"/>'+
   '<path d="M288 104 C318 116 334 146 331 196 L325 264 L304 264 C314 210 312 150 288 104Z" fill="#000" opacity=".05"/>'+
   '<ellipse cx="140" cy="168" rx="42" ry="30" fill="#fff" opacity=".05"/><ellipse cx="260" cy="168" rx="42" ry="30" fill="#fff" opacity=".05"/>'+
@@ -106,27 +109,27 @@ function cprSVG(){
     '<path d="M176 438 L176 486" stroke="#c98d5f" stroke-width="7" stroke-linecap="round"/>'+
     '<circle cx="176" cy="434" r="8" fill="#e8b48c" stroke="#9c6644"/>'+
     arrow(196,442,196,482,'#dc2626',2.6)+
-    '<text x="206" y="452" font-size="11.5" font-weight="700" fill="#263238" style="'+FONT+'">কাঁধ হাতের</text>'+
-    '<text x="206" y="467" font-size="11.5" font-weight="700" fill="#263238" style="'+FONT+'">ঠিক ওপরে</text>'+
-    '<text x="206" y="488" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">বুক পুরো উঠতে দাও</text>';
+    '<text x="206" y="452" font-size="12.5" font-weight="700" fill="#263238" style="'+FONT+'">কাঁধ হাতের</text>'+
+    '<text x="206" y="467" font-size="12.5" font-weight="700" fill="#263238" style="'+FONT+'">ঠিক ওপরে</text>'+
+    '<text x="206" y="488" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">বুক উঠতে দাও</text>';
   // ---- step panels ----
   function headMini(cx,cy){return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="21" ry="25" fill="url(#cp-skin)"/>'+
     '<path d="M'+(cx-21)+' '+(cy-2)+' C'+(cx-22)+' '+(cy-24)+' '+(cx-8)+' '+(cy-27)+' '+cx+' '+(cy-27)+' C'+(cx+14)+' '+(cy-27)+' '+(cx+22)+' '+(cy-18)+' '+(cx+21)+' '+(cy-2)+' C'+(cx+16)+' '+(cy-14)+' '+(cx+8)+' '+(cy-17)+' '+cx+' '+(cy-17)+' C'+(cx-10)+' '+(cy-17)+' '+(cx-17)+' '+(cy-12)+' '+(cx-21)+' '+(cy-2)+'Z" fill="#3a2c24"/>'+
     '<path d="M'+(cx-13)+' '+(cy+2)+' Q'+(cx-8)+' '+(cy+5)+' '+(cx-3)+' '+(cy+2)+' M'+(cx+3)+' '+(cy+2)+' Q'+(cx+8)+' '+(cy+5)+' '+(cx+13)+' '+(cy+2)+'" fill="none" stroke="#6d4c36" stroke-width="1.7" stroke-linecap="round"/>'+
     '<path d="M'+(cx-6)+' '+(cy+15)+' Q'+cx+' '+(cy+18)+' '+(cx+6)+' '+(cy+15)+'" fill="none" stroke="#9c5b4a" stroke-width="2" stroke-linecap="round"/>';}
   function torsoMini(cx,cy,w,h){return '<path d="M'+(cx-w*0.32)+' '+cy+' C'+(cx-w/2)+' '+(cy+6)+' '+(cx-w/2-3)+' '+(cy+h*0.45)+' '+(cx-w/2+2)+' '+(cy+h)+' L'+(cx+w/2-2)+' '+(cy+h)+' C'+(cx+w/2+3)+' '+(cy+h*0.45)+' '+(cx+w/2)+' '+(cy+6)+' '+(cx+w*0.32)+' '+cy+' C'+(cx+w*0.16)+' '+(cy-5)+' '+(cx-w*0.16)+' '+(cy-5)+' '+(cx-w*0.32)+' '+cy+'Z" fill="url(#cp-skin)" stroke="#a9744f" stroke-width="1.2"/>';}
-  var p0=panel(8,274,124,115)+badge(24,291,1)+labS(42,287,'সাড়া দেখো','Check Response')+
+  var p0=panel(8,274,124,115)+badge(24,291,1)+labS(46,287,'সাড়া দেখো','Check Response')+
     torsoMini(56,350,82,28)+headMini(56,332)+
     '<path d="M92 352 C104 344 112 348 114 358 C115 367 106 374 96 372 L84 368Z" fill="url(#cp-hand2)" stroke="#8d5a3b"/>'+
     '<path d="M100 330 q10 -8 20 0 M104 342 q8 -6 16 0" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>'+
-    '<text x="70" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">কাঁধে ঝাঁকি দিয়ে ডাকো</text>';
-  var p1=panel(138,274,124,115)+badge(154,291,2)+labS(172,287,'সাহায্য ডাকো','Call for Help')+
+    '<text x="70" y="384" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">কাঁধে ঝাঁকি দিয়ে ডাকো</text>';
+  var p1=panel(138,274,124,115)+badge(154,291,2)+labS(176,287,'সাহায্য ডাকো','Call for Help')+
     headMini(170,338)+torsoMini(170,358,60,20)+
     '<path d="M188 350 q14 2 16 -12" fill="none" stroke="#9c5b4a" stroke-width="2.4" stroke-linecap="round"/>'+
     '<path d="M212 322 q12 10 0 24 M222 314 q18 18 0 40" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>'+
     '<g transform="translate(234 350) rotate(24) scale(0.92)"><rect x="-9" y="-24" width="18" height="48" rx="5" fill="#263238"/><rect x="-6" y="-19" width="12" height="32" rx="2" fill="#b2dfdb"/><circle cx="0" cy="19" r="2.6" fill="#90a4ae"/></g>'+
-    '<text x="200" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">৯৯৯ / AED আনতে বলো</text>';
-  var p2=panel(268,274,124,115)+badge(284,291,3)+labS(302,287,'শ্বাসপথ খোলো','Airway')+'<g transform="translate(0 10)">'+
+    '<text x="200" y="384" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">৯৯৯ / AED আনতে বলো</text>';
+  var p2=panel(268,274,124,115)+badge(284,291,3)+labS(304,287,'শ্বাসপথ খোলো','Airway')+'<g transform="translate(0 10)">'+
     '<path d="M300 384 C316 368 330 362 352 360 L384 362 L384 384Z" fill="url(#cp-skin)" stroke="#a9744f"/>'+
     '<path d="M312 356 C300 344 298 326 308 314 C320 300 342 298 354 310 C364 320 364 336 356 346 L348 356 C338 364 320 364 312 356Z" fill="url(#cp-skin)" stroke="#a9744f"/>'+
     '<path d="M308 316 C316 300 340 294 356 306 C346 300 326 302 316 312Z" fill="#3a2c24"/>'+
@@ -135,25 +138,25 @@ function cprSVG(){
     '<path d="M344 302 C354 296 364 300 366 310 C367 318 360 324 351 322 L340 316Z" fill="url(#cp-hand2)" stroke="#8d5a3b"/>'+
     '<path d="M306 352 C300 360 304 368 314 368 L326 364 C330 358 324 350 315 350Z" fill="url(#cp-hand)" stroke="#9c6644"/>'+
     arrow(322,306,306,296,'#d97706',2.4)+'</g>'+
-    '<text x="330" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Head-tilt · Chin-lift</text>';
-  var p3=panel(8,397,124,115)+badge(24,414,4)+labS(42,410,'শ্বাস দেখো','Breathing')+
+    '<text x="330" y="384" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Head-tilt · Chin-lift</text>';
+  var p3=panel(8,397,124,115)+badge(24,414,4)+labS(46,410,'শ্বাস দেখো','Breathing')+
     headMini(68,450)+torsoMini(68,468,90,28)+
     '<ellipse cx="70" cy="482" rx="26" ry="12" fill="#fff" opacity=".28"/>'+
     arrow(112,494,112,456,'#0f766e',3.4)+arrow(112,456,112,494,'#0f766e',0.1)+
     '<path d="M28 452 q-8 14 0 28 M36 458 q-5 8 0 16" fill="none" stroke="#90a4ae" stroke-width="2.2" stroke-linecap="round"/>'+
-    '<text x="64" y="384" font-size="11" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke"></text>'+
-    '<text x="70" y="508" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">বুক ওঠানামা · ≤১০ সেকেন্ড</text>';
-  var p5=panel(268,397,124,115)+badge(284,414,6)+labS(302,410,'AED ব্যবহার','AED')+
+    '<text x="64" y="384" font-size="12" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke"></text>'+
+    '<text x="70" y="508" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">বুক ওঠানামা · ≤১০ সেকেন্ড</text>';
+  var p5=panel(268,397,124,115)+badge(284,414,6)+labS(306,410,'AED ব্যবহার','AED')+
     torsoMini(320,444,74,50)+
     '<g transform="translate(302 458) rotate(-8)"><rect x="-13" y="-16" width="26" height="32" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><circle cx="0" cy="0" r="6" fill="#f59e0b" opacity=".6"/></g>'+
     '<g transform="translate(350 484) rotate(10)"><rect x="-13" y="-16" width="26" height="32" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><circle cx="0" cy="0" r="6" fill="#f59e0b" opacity=".6"/></g>'+
     '<rect x="362" y="442" width="24" height="30" rx="5" fill="#b91c1c"/>'+
     '<path d="M376 441 L368 454 L374 454 L371 462 L381 449 L375 449Z" fill="#fde68a"/>'+
     '<path d="M362 452 C348 446 322 442 310 448 M368 466 C364 476 360 480 354 482" fill="none" stroke="#37474f" stroke-width="1.8"/>'+
-    '<text x="330" y="508" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">প্যাড বসিয়ে নির্দেশ শোনো</text>';
+    '<text x="330" y="508" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">প্যাড বসিয়ে নির্দেশ শোনো</text>';
   return svgOpen('CPR steps diagram')+
   '<defs>'+
-  '<radialGradient id="cp-skin" cx="50%" cy="38%" r="75%"><stop offset="0%" stop-color="#f2c9a4"/><stop offset="62%" stop-color="#e3ac7e"/><stop offset="100%" stop-color="#c98d5f"/></radialGradient>'+
+  '<radialGradient id="cp-skin" cx="50%" cy="38%" r="75%"><stop offset="0%" stop-color="#f0bd8e"/><stop offset="62%" stop-color="#dd9c66"/><stop offset="100%" stop-color="#b97a45"/></radialGradient>'+
   '<linearGradient id="cp-skinD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3ac7e"/><stop offset="100%" stop-color="#bd8358"/></linearGradient>'+
   '<linearGradient id="cp-hand" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eebd93"/><stop offset="100%" stop-color="#c98d5f"/></linearGradient>'+
   '<linearGradient id="cp-hand2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2a878"/><stop offset="100%" stop-color="#b57a4e"/></linearGradient>'+
@@ -161,9 +164,9 @@ function cprSVG(){
   '<linearGradient id="cp-armR" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c07a3e"/><stop offset="100%" stop-color="#8f5226"/></linearGradient>'+
   '</defs>'+
   '<g class="svgPart" data-part="4">'+main+depth+metrics+infoPanel+
-    '<path d="M24 86 L24 218 L160 218" fill="none" stroke="#546e7a" stroke-width="1.6"/><circle cx="164" cy="218" r="3" fill="#b91c1c"/>'+badge(24,28,5)+lab(44,24,'বুক চাপ দাও','Chest Compression')+'</g>'+
-  '<g class="anno">'+anno(300,172,'Nipple line','start',11)+anno(200,118,'Sternum','middle',11)+
-    anno(8,58,'তালুর গোড়া sternum-এর','start',11)+anno(8,73,'নিচের অর্ধেকে, আঙুল জড়ানো','start',11)+'</g>'+
+    '<path d="M24 88 L24 218 L158 218" fill="none" stroke="#fdf9f0" stroke-width="4.6"/><path d="M24 88 L24 218 L158 218" fill="none" stroke="#37474f" stroke-width="2.3"/><circle cx="162" cy="218" r="4" fill="#b91c1c" stroke="#fff" stroke-width="1.6"/>'+badge(24,28,5)+lab(46,24,'বুক চাপ দাও','Chest Compression')+'</g>'+
+  '<g class="anno">'+anno(200,118,'Sternum','middle',12.5)+
+    anno(8,60,'তালুর গোড়া sternum-এর','start',12.5)+anno(8,76,'নিচের অর্ধেকে, আঙুল জড়ানো','start',12.5)+'</g>'+
   '<g class="svgPart" data-part="0">'+p0+'</g>'+
   '<g class="svgPart" data-part="1">'+p1+'</g>'+
   '<g class="svgPart" data-part="2">'+p2+'</g>'+
@@ -181,20 +184,20 @@ function cellSVG(){
     var cx=200+Math.cos(a)*150, cy=178+Math.sin(a)*126;
     var ix=200+Math.cos(a)*141, iy=178+Math.sin(a)*117;
     var mx=200+Math.cos(a)*145.5, my=178+Math.sin(a)*121.5;
-    bilayer+='<line x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#d98a68" stroke-width="1.3"/>';
-    bilayer+='<line x1="'+ix.toFixed(1)+'" y1="'+iy.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#d98a68" stroke-width="1.3"/>';
-    bilayer+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.4" fill="#e8a13c" stroke="#b96f14" stroke-width=".7"/>';
-    bilayer+='<circle cx="'+ix.toFixed(1)+'" cy="'+iy.toFixed(1)+'" r="3.1" fill="#f2bc66" stroke="#b96f14" stroke-width=".7"/>';}
+    bilayer+='<line x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#c96a45" stroke-width="1.8"/>';
+    bilayer+='<line x1="'+ix.toFixed(1)+'" y1="'+iy.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y2="'+my.toFixed(1)+'" stroke="#c96a45" stroke-width="1.8"/>';
+    bilayer+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4.2" fill="#e8890c" stroke="#96500a" stroke-width="1"/>';
+    bilayer+='<circle cx="'+ix.toFixed(1)+'" cy="'+iy.toFixed(1)+'" r="3.8" fill="#f5a623" stroke="#96500a" stroke-width="1"/>';}
   // membrane proteins
   var proteins='';
   [[0.35],[1.15],[2.2],[3.4],[4.5],[5.5]].forEach(function(p){a=p[0];
     x=200+Math.cos(a)*145.5; y=178+Math.sin(a)*121.5;
-    proteins+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a*57.3+90).toFixed(0)+')"><rect x="-5" y="-11" width="10" height="22" rx="5" fill="#7e57c2" stroke="#5e35b1" stroke-width="1"/></g>';});
+    proteins+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a*57.3+90).toFixed(0)+')"><rect x="-6.5" y="-13" width="13" height="26" rx="6.5" fill="#6d4fc2" stroke="#4527a0" stroke-width="1.5"/></g>';});
   function mito(cx,cy,ang,s){
     var folds='';for(var k=0;k<5;k++){var fx=-30+k*15;
-      folds+='<path d="M'+fx+' -13 C'+(fx+9)+' -6 '+(fx-3)+' 2 '+(fx+5)+' 12" fill="none" stroke="#f6c177" stroke-width="4.4" stroke-linecap="round"/>';}
+      folds+='<path d="M'+fx+' -13 C'+(fx+9)+' -6 '+(fx-3)+' 2 '+(fx+5)+' 12" fill="none" stroke="#f6c177" stroke-width="5.2" stroke-linecap="round"/>';}
     return '<g transform="translate('+cx+' '+cy+') rotate('+ang+') scale('+s+')">'+
-    '<path d="M-44 0 C-44 -19 -24 -26 0 -26 C26 -26 44 -17 44 0 C44 18 25 26 0 26 C-25 26 -44 18 -44 0Z" fill="url(#ce-mito)" stroke="#a64b12" stroke-width="2.2"/>'+
+    '<path d="M-44 0 C-44 -19 -24 -26 0 -26 C26 -26 44 -17 44 0 C44 18 25 26 0 26 C-25 26 -44 18 -44 0Z" fill="url(#ce-mito)" stroke="#8a3d0c" stroke-width="2.9"/>'+
     '<path d="M-38 0 C-38 -14 -21 -20 0 -20 C22 -20 38 -13 38 0 C38 14 21 20 0 20 C-22 20 -38 14 -38 0Z" fill="#c75b16" opacity=".55"/>'+
     folds+stipple(-34,-15,68,30,16,'#7c2d12',.35,1.1,cx)+'</g>';}
   // ribosomes free in cytoplasm
@@ -202,16 +205,16 @@ function cellSVG(){
   for(i=0;i<46;i++){a=i*2.399;var rr=58+((i*37)%78);
     x=200+Math.cos(a)*rr*1.18; y=178+Math.sin(a)*rr*0.92;
     if(Math.hypot(x-185,y-168)<66) continue;
-    ribo+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="2.3" fill="#5b7fa6" opacity=".85"/>';}
+    ribo+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="2.8" fill="#3d6391" opacity=".9"/>';}
   // rough ER: wavy stacked membranes hugging nucleus, studded with ribosomes
   var er='';
   for(i=0;i<3;i++){var r0=64+i*13;
-    er+='<path d="M'+(185-r0)+' 210 C'+(185-r0-8)+' 160 '+(185-r0+16)+' 118 185 '+(168-r0)+' C'+(185+r0-14)+' '+(118+i*4)+' '+(185+r0+6)+' 158 '+(185+r0-4)+' 196" fill="none" stroke="#b5658f" stroke-width="5" stroke-linecap="round" opacity=".8"/>';
+    er+='<path d="M'+(185-r0)+' 210 C'+(185-r0-8)+' 160 '+(185-r0+16)+' 118 185 '+(168-r0)+' C'+(185+r0-14)+' '+(118+i*4)+' '+(185+r0+6)+' 158 '+(185+r0-4)+' 196" fill="none" stroke="#9c4a7d" stroke-width="6.2" stroke-linecap="round" opacity=".95"/>';
     for(var k=0;k<9;k++){a=Math.PI*(0.95+k*0.14);
       er+='<circle cx="'+(185+Math.cos(a)*(r0+4)).toFixed(0)+'" cy="'+(168+Math.sin(a)*(r0+4)).toFixed(0)+'" r="2.2" fill="#5b7fa6"/>';}}
   // Golgi: stacked curved cisternae + vesicles
   var golgi='';
-  for(i=0;i<4;i++){golgi+='<path d="M'+(268+i*3)+' '+(226+i*11)+' C292 '+(214+i*11)+' 318 '+(216+i*11)+' 334 '+(228+i*11)+'" fill="none" stroke="#d97706" stroke-width="6.5" stroke-linecap="round" opacity="'+(0.95-i*0.14)+'"/>';}
+  for(i=0;i<4;i++){golgi+='<path d="M'+(268+i*3)+' '+(226+i*11)+' C292 '+(214+i*11)+' 318 '+(216+i*11)+' 334 '+(228+i*11)+'" fill="none" stroke="#c2610a" stroke-width="7.6" stroke-linecap="round" opacity="'+(0.95-i*0.14)+'"/>';}
   golgi+='<circle cx="262" cy="220" r="6" fill="#f6c177" stroke="#d97706"/><circle cx="340" cy="252" r="7" fill="#f6c177" stroke="#d97706"/><circle cx="322" cy="272" r="5" fill="#f6c177" stroke="#d97706"/>';
   // nucleus: envelope with pores, chromatin network, nucleolus
   var chrom='';
@@ -222,7 +225,7 @@ function cellSVG(){
   var pores='';
   for(i=0;i<16;i++){a=i/16*Math.PI*2+0.2;
     pores+='<circle cx="'+(185+Math.cos(a)*55).toFixed(1)+'" cy="'+(168+Math.sin(a)*55).toFixed(1)+'" r="3.4" fill="#f7e3ef" stroke="#8e4585" stroke-width="1.4"/>';}
-  var nucleus='<circle cx="185" cy="168" r="58" fill="url(#ce-nuc)" stroke="#8e4585" stroke-width="3"/>'+
+  var nucleus='<circle cx="185" cy="168" r="58" fill="url(#ce-nuc)" stroke="#6d2b63" stroke-width="3.8"/>'+
     '<circle cx="185" cy="168" r="51" fill="none" stroke="#a86ba0" stroke-width="1.6" opacity=".7"/>'+chrom+pores+
     '<circle cx="196" cy="158" r="17" fill="url(#ce-nucleolus)" stroke="#6d2b63" stroke-width="1.6"/>'+
     stipple(182,144,28,28,26,'#5e2757',.5,1.2,7)+
@@ -248,34 +251,34 @@ function cellSVG(){
          '<ellipse cx="'+(280+i*36)+'" cy="'+(my+9)+'" rx="9" ry="3" fill="#5b21b6" opacity=".8"/>';}
   return svgOpen('Cell and tissue diagram')+
   '<defs>'+
-  '<radialGradient id="ce-cyto" cx="46%" cy="42%" r="72%"><stop offset="0%" stop-color="#fdf0e4"/><stop offset="65%" stop-color="#f9ddc9"/><stop offset="100%" stop-color="#f0c4a8"/></radialGradient>'+
-  '<radialGradient id="ce-nuc" cx="42%" cy="38%" r="75%"><stop offset="0%" stop-color="#e9c6e2"/><stop offset="60%" stop-color="#c98bc0"/><stop offset="100%" stop-color="#a86ba0"/></radialGradient>'+
+  '<radialGradient id="ce-cyto" cx="46%" cy="42%" r="72%"><stop offset="0%" stop-color="#fde3c8"/><stop offset="65%" stop-color="#f6c69b"/><stop offset="100%" stop-color="#eaa878"/></radialGradient>'+
+  '<radialGradient id="ce-nuc" cx="42%" cy="38%" r="75%"><stop offset="0%" stop-color="#e2aede"/><stop offset="60%" stop-color="#bd76b2"/><stop offset="100%" stop-color="#96548e"/></radialGradient>'+
   '<radialGradient id="ce-nucleolus" cx="40%" cy="36%" r="75%"><stop offset="0%" stop-color="#b565a7"/><stop offset="100%" stop-color="#7c3a6e"/></radialGradient>'+
   '<linearGradient id="ce-mito" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eda15c"/><stop offset="55%" stop-color="#dd7a2e"/><stop offset="100%" stop-color="#b95514"/></linearGradient>'+
-  '<linearGradient id="ce-epi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6c9d8"/><stop offset="100%" stop-color="#e79bb8"/></linearGradient>'+
+  '<linearGradient id="ce-epi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3aec6"/><stop offset="100%" stop-color="#dd7fa5"/></linearGradient>'+
   '<linearGradient id="ce-mus" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d66a6a"/><stop offset="50%" stop-color="#b83a3e"/><stop offset="100%" stop-color="#93262b"/></linearGradient>'+
   '</defs>'+
-  '<g class="svgPart" data-part="3"><ellipse cx="200" cy="178" rx="146" ry="122" fill="url(#ce-cyto)"/>'+
+  '<g class="svgPart" data-part="3"><ellipse cx="203" cy="183" rx="146" ry="122" fill="#c98d5f" opacity=".35"/><ellipse cx="200" cy="178" rx="146" ry="122" fill="url(#ce-cyto)" stroke="#c96a45" stroke-width="2"/>'+
     stipple(80,80,240,196,90,'#d9a075',.30,1.2,3)+ribo+
     leader(352,318,292,262)+badge(366,330,4)+lab(348,322,'সাইটোপ্লাজম','Cytoplasm','end')+'</g>'+
   '<g class="anno">'+er+golgi+
-    '<circle cx="92" cy="238" r="13" fill="url(#ce-mito)" stroke="#a64b12" stroke-width="1.8"/>'+stipple(84,230,16,16,12,'#7c2d12',.5,1.1,5)+
-    anno(86,270,'Lysosome','middle',11)+
-    anno(238,310,'Golgi apparatus','middle',11)+
+    '<circle cx="92" cy="238" r="15" fill="url(#ce-mito)" stroke="#8a3d0c" stroke-width="2.2"/>'+stipple(84,230,16,16,12,'#7c2d12',.5,1.1,5)+
+    anno(62,274,'Lysosome','middle',12.5)+
+    anno(200,342,'Golgi apparatus','middle',12.5)+
     leader(78,118,120,142)+anno(46,112,'Endoplasmic','middle',11)+anno(46,125,'reticulum','middle',11)+'</g>'+
   '<g class="svgPart" data-part="0">'+bilayer+proteins+
-    leader(96,44,118,74)+badge(24,28,1)+lab(44,24,'কোষপর্দা','Cell Membrane')+'</g>'+
+    leader(96,44,118,74)+badge(24,28,1)+lab(46,24,'কোষপর্দা','Cell Membrane')+'</g>'+
   '<g class="svgPart" data-part="2">'+mito(98,178,-36,0.86)+mito(294,170,24,0.96)+mito(254,84,-12,0.74)+
     leader(344,44,316,140)+badge(376,28,3)+lab(356,24,'মাইটোকন্ড্রিয়া','Mitochondria','end')+'</g>'+
   '<g class="svgPart" data-part="1">'+nucleus+
-    leader(66,318,140,214)+badge(24,330,2)+lab(44,326,'নিউক্লিয়াস','Nucleus')+'</g>'+
+    leader(66,318,140,214)+badge(24,330,2)+lab(46,326,'নিউক্লিয়াস','Nucleus')+'</g>'+
   '<g class="anno">'+anno(185,246,'Nuclear pore · Chromatin · Nucleolus','middle',11)+'</g>'+
   '<g class="svgPart" data-part="4">'+epi+basement+
-    badge(24,372,5)+labS(44,368,'আবরণী টিস্যু','Epithelial Tissue')+
-    '<text x="376" y="372" text-anchor="end" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Columnar cell · Basement membrane</text></g>'+
+    badge(24,372,5)+labS(46,368,'আবরণী টিস্যু','Epithelial Tissue')+
+    '<text x="376" y="372" text-anchor="end" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Columnar cell · Basement membrane</text></g>'+
   '<g class="svgPart" data-part="5">'+mus+
-    badge(24,466,6)+labS(44,462,'পেশি টিস্যু','Muscle Tissue')+
-    '<text x="376" y="462" text-anchor="end" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Striated fibre · বহু নিউক্লিয়াস</text></g>'+
+    badge(24,466,6)+labS(46,462,'পেশি টিস্যু','Muscle Tissue')+
+    '<text x="376" y="462" text-anchor="end" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Striated fibre · বহু নিউক্লিয়াস</text></g>'+
   '</svg>';
 }
 
@@ -293,13 +296,13 @@ function skinSVG(){
   // collagen bundles: interwoven wavy fibres in dermis
   var collagen='';
   for(i=0;i<15;i++){y=176+i*11;var ph=(i%3)*14;
-    collagen+='<path d="M76 '+y+' C130 '+(y-13+ph*0.4)+' 180 '+(y+12-ph*0.3)+' 240 '+y+' C280 '+(y-9)+' 310 '+(y+8)+' 326 '+(y-2)+'" fill="none" stroke="'+(i%2?'#e8a0a0':'#f2c1b6')+'" stroke-width="4.6" stroke-linecap="round" opacity=".55"/>';}
+    collagen+='<path d="M76 '+y+' C130 '+(y-13+ph*0.4)+' 180 '+(y+12-ph*0.3)+' 240 '+y+' C280 '+(y-9)+' 310 '+(y+8)+' 326 '+(y-2)+'" fill="none" stroke="'+(i%2?'#e8a0a0':'#f2c1b6')+'" stroke-width="5" stroke-linecap="round" opacity=".7"/>';}
   for(i=0;i<10;i++){x=92+i*25;
     collagen+='<path d="M'+x+' 168 C'+(x+16)+' 210 '+(x-14)+' 262 '+(x+8)+' 330" fill="none" stroke="#eeb4a6" stroke-width="3.4" opacity=".4" stroke-linecap="round"/>';}
   // blood vessels branching through dermis into papillae
-  var vessels='<path d="M78 322 C140 306 210 330 326 308" fill="none" stroke="#c62828" stroke-width="8" stroke-linecap="round"/>'+
+  var vessels='<path d="M78 322 C140 306 210 330 326 308" fill="none" stroke="#b71c1c" stroke-width="9.5" stroke-linecap="round"/>'+
     '<path d="M78 322 C140 306 210 330 326 308" fill="none" stroke="#ef5350" stroke-width="3.4" stroke-linecap="round"/>'+
-    '<path d="M78 340 C150 326 230 348 326 330" fill="none" stroke="#283593" stroke-width="8" stroke-linecap="round"/>'+
+    '<path d="M78 340 C150 326 230 348 326 330" fill="none" stroke="#1a237e" stroke-width="9.5" stroke-linecap="round"/>'+
     '<path d="M78 340 C150 326 230 348 326 330" fill="none" stroke="#5c6bc0" stroke-width="3.4" stroke-linecap="round"/>';
   [104,168,232,296].forEach(function(vx){
     vessels+='<path d="M'+vx+' 318 C'+(vx-4)+' 268 '+(vx+6)+' 208 '+(vx-2)+' 158" fill="none" stroke="#c62828" stroke-width="3.6" stroke-linecap="round"/>'+
@@ -328,13 +331,13 @@ function skinSVG(){
     coil+=(i?'L':'M')+(268+Math.sin(t*Math.PI*7)*21).toFixed(1)+' '+(338-t*40).toFixed(1)+' ';}
   for(i=0;i<=40;i++){t=i/40;
     duct+=(i?'L':'M')+(282+Math.sin(t*Math.PI*9)*7).toFixed(1)+' '+(300-t*196).toFixed(1)+' ';}
-  var sweat='<path d="'+coil+'" fill="none" stroke="#7c4a72" stroke-width="9" stroke-linecap="round"/>'+
-    '<path d="'+coil+'" fill="none" stroke="#c98bb8" stroke-width="5" stroke-linecap="round"/>'+
-    '<path d="'+duct+'" fill="none" stroke="#7c4a72" stroke-width="6.4" stroke-linecap="round"/>'+
-    '<path d="'+duct+'" fill="none" stroke="#e3b7d6" stroke-width="3.2" stroke-linecap="round"/>'+
+  var sweat='<path d="'+coil+'" fill="none" stroke="#6d2b63" stroke-width="10.5" stroke-linecap="round"/>'+
+    '<path d="'+coil+'" fill="none" stroke="#c98bb8" stroke-width="6" stroke-linecap="round"/>'+
+    '<path d="'+duct+'" fill="none" stroke="#6d2b63" stroke-width="7.4" stroke-linecap="round"/>'+
+    '<path d="'+duct+'" fill="none" stroke="#e3b7d6" stroke-width="3.8" stroke-linecap="round"/>'+
     '<ellipse cx="282" cy="100" rx="6" ry="3.4" fill="#7c4a72"/>';
   // hair shaft, follicle, sebaceous gland, arrector pili
-  var hair='<path d="M150 330 C142 262 132 180 118 104 C110 62 104 34 96 12" fill="none" stroke="#4a3226" stroke-width="9" stroke-linecap="round"/>'+
+  var hair='<path d="M150 330 C142 262 132 180 118 104 C110 62 104 34 96 12" fill="none" stroke="#3a2618" stroke-width="10.5" stroke-linecap="round"/>'+
     '<path d="M148 328 C140 262 131 182 117 106 C109 64 103 36 96 14" fill="none" stroke="#7a5a40" stroke-width="3.2" stroke-linecap="round"/>'+
     '<path d="M132 250 C126 292 132 330 150 348 C168 330 172 290 164 248 C154 262 140 262 132 250Z" fill="url(#sk-foll)" stroke="#8d5a3b" stroke-width="1.6"/>'+
     '<ellipse cx="150" cy="336" rx="13" ry="17" fill="#6d4530"/>'+
@@ -359,45 +362,41 @@ function skinSVG(){
     '<circle cx="112" cy="142" r="5.4" fill="#5d4037"/><circle cx="244" cy="142" r="5.4" fill="#5d4037"/>';
   return svgOpen('Skin layers diagram')+
   '<defs>'+
-  '<linearGradient id="sk-epi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eec39c"/><stop offset="55%" stop-color="#e0a878"/><stop offset="100%" stop-color="#cf9060"/></linearGradient>'+
-  '<linearGradient id="sk-derm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2c4b2"/><stop offset="55%" stop-color="#eaa892"/><stop offset="100%" stop-color="#dd8f78"/></linearGradient>'+
+  '<linearGradient id="sk-epi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eab078"/><stop offset="55%" stop-color="#d98f52"/><stop offset="100%" stop-color="#bd7136"/></linearGradient>'+
+  '<linearGradient id="sk-derm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0b09a"/><stop offset="55%" stop-color="#e28a6e"/><stop offset="100%" stop-color="#cc6f52"/></linearGradient>'+
   '<radialGradient id="sk-fat" cx="42%" cy="36%" r="78%"><stop offset="0%" stop-color="#fbe8a6"/><stop offset="65%" stop-color="#f5d06e"/><stop offset="100%" stop-color="#e3ac3c"/></radialGradient>'+
   '<linearGradient id="sk-foll" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d9a878"/><stop offset="55%" stop-color="#f0cda6"/><stop offset="100%" stop-color="#c98d5f"/></linearGradient>'+
   '<radialGradient id="sk-seb" cx="45%" cy="40%" r="75%"><stop offset="0%" stop-color="#fdf0c0"/><stop offset="100%" stop-color="#ecc96e"/></radialGradient>'+
   '<linearGradient id="sk-mus" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d66a6a"/><stop offset="100%" stop-color="#93262b"/></linearGradient>'+
   '<clipPath id="sk-clip"><rect x="72" y="96" width="256" height="396" rx="6"/></clipPath>'+
   '</defs>'+
-  '<ellipse cx="200" cy="500" rx="150" ry="10" fill="#e7dcc8"/>'+
-  '<g clip-path="url(#sk-clip)">'+
-  '<g class="svgPart" data-part="4"><rect x="72" y="352" width="256" height="140" fill="#f7e3ac"/>'+septa+fat+'</g>'+
-  '<g class="svgPart" data-part="1"><path d="'+wave2+' L328 356 L72 356Z" fill="url(#sk-derm)"/>'+collagen+vessels+nerves+meissner+pacinian+'</g>'+
-  '<g class="svgPart" data-part="0"><path d="M72 104 C130 96 270 96 328 104 L328 150 '+wave.substring(8)+' L72 104Z" fill="url(#sk-epi)"/>'+
-    '<rect x="72" y="104" width="256" height="9" fill="#e8c39a" opacity=".85"/>'+corneum+spinous+basal+melan+'</g>'+
-  '<g class="svgPart" data-part="3">'+hair+'</g>'+
-  '<g class="svgPart" data-part="2">'+sweat+'</g>'+
-  '</g>'+
-  '<rect x="72" y="96" width="256" height="396" rx="6" fill="none" stroke="#a9744f" stroke-width="1.6"/>'+
-  '<path d="M72 96 L328 96" stroke="#c79a6b" stroke-width="2"/>'+
-  // labels outside the block, leader lines in
-  '<g class="svgPart" data-part="0">'+leader(40,124,96,124)+badge(24,124,1)+lab(8,154,'এপিডার্মিস','Epidermis')+'</g>'+
-  '<g class="svgPart" data-part="1">'+leader(336,220,312,220)+badge(376,214,2)+lab(392,182,'ডার্মিস','Dermis','end')+'</g>'+
-  '<g class="svgPart" data-part="2">'+leader(336,322,292,322)+badge(376,316,3)+lab(392,352,'ঘামগ্রন্থি','Sweat Gland','end')+'</g>'+
-  '<g class="svgPart" data-part="3">'+leader(60,44,104,60)+badge(24,36,4)+lab(8,66,'চুলের গোড়া','Hair Follicle')+'</g>'+
-  '<g class="svgPart" data-part="4">'+leader(64,428,92,428)+badge(24,422,5)+lab(8,462,'চর্বির স্তর','Subcutaneous Fat')+'</g>'+
-  '<g class="anno">'+anno(200,84,'Stratum corneum','middle',11)+
-    anno(392,250,'Collagen তন্তু','end',11)+anno(392,282,'ধমনী · শিরা · স্নায়ু','end',11)+
-    anno(8,204,'Meissner','start',11)+anno(8,218,'corpuscle','start',11)+
-    anno(8,272,'Arrector pili','start',11)+anno(8,286,'পেশি','start',11)+
-    anno(392,392,'Pacinian','end',11)+anno(392,406,'corpuscle','end',11)+
-    anno(254,208,'Sebaceous gland','middle',11)+anno(112,162,'Melanocyte','middle',11)+
-    anno(200,512,'Fat lobule (adipocyte)','middle',11)+'</g>'+
+  '<ellipse cx="200" cy="500" rx="150" ry="10" fill="#d9c8a6" opacity=".7"/>'+
+  // one svgPart group per part: drawing (clipped to the block) + badge + label together
+  '<g class="svgPart" data-part="4"><g clip-path="url(#sk-clip)"><rect x="72" y="352" width="256" height="140" fill="#f7e3ac"/>'+septa+fat+'</g>'+
+    leader(62,428,94,428)+badge(24,422,5)+lab(8,462,'চর্বির স্তর','Subcutaneous Fat')+'</g>'+
+  '<g class="svgPart" data-part="1"><g clip-path="url(#sk-clip)"><path d="'+wave2+' L328 356 L72 356Z" fill="url(#sk-derm)"/>'+collagen+vessels+nerves+meissner+pacinian+
+    '<path d="M72 356 L328 356" stroke="#8d5a3b" stroke-width="2.6"/></g>'+
+    leader(338,220,310,220)+badge(374,214,2)+lab(392,182,'ডার্মিস','Dermis','end')+'</g>'+
+  '<g class="svgPart" data-part="0"><g clip-path="url(#sk-clip)"><path d="M72 104 C130 96 270 96 328 104 L328 150 '+wave.substring(8)+' L72 104Z" fill="url(#sk-epi)"/>'+
+    '<rect x="72" y="104" width="256" height="9" fill="#e8c39a" opacity=".85"/>'+corneum+spinous+basal+melan+
+    '<path d="'+wave2+'" fill="none" stroke="#7c4a2d" stroke-width="2.6"/></g>'+
+    leader(42,124,98,124)+badge(24,124,1)+lab(8,158,'এপিডার্মিস','Epidermis')+'</g>'+
+  '<rect x="72" y="96" width="256" height="396" rx="6" fill="none" stroke="#7c4a2d" stroke-width="2.4"/>'+
+  '<g class="svgPart" data-part="3">'+hair+
+    leader(62,44,104,60)+badge(24,36,4)+lab(8,70,'চুলের গোড়া','Hair Follicle')+'</g>'+
+  '<g class="svgPart" data-part="2">'+sweat+
+    leader(338,322,294,322)+badge(374,316,3)+lab(392,356,'ঘামগ্রন্থি','Sweat Gland','end')+'</g>'+
+  '<g class="anno">'+anno(216,84,'Stratum corneum','middle',12.5)+
+    anno(392,254,'Collagen তন্তু','end',12.5)+anno(392,288,'ধমনী · শিরা · স্নায়ু','end',12.5)+
+    anno(248,206,'Sebaceous gland','middle',12.5)+anno(116,166,'Melanocyte','middle',12.5)+
+    anno(200,513,'Fat lobule (adipocyte)','middle',12.5)+'</g>'+
   '</svg>';
 }
 
 /* ================= 4. SKELETAL SYSTEM ================= */
 function skeletalSVG(){
   var CX=168,i,k,a;
-  var B='fill="url(#skt-bone)" stroke="#8a7a5c" stroke-width="1.4"';
+  var B='fill="url(#skt-bone)" stroke="#6d5c3d" stroke-width="1.9"';
   function longBone(x1,y1,x2,y2,w,knob){
     var len=Math.hypot(x2-x1,y2-y1),ang=Math.atan2(y2-y1,x2-x1)*57.296;
     knob=knob||w*0.72;
@@ -433,13 +432,13 @@ function skeletalSVG(){
   for(i=0;i<12;i++){var ry=126+i*7.6, rw=34+Math.sin(Math.min(i,9)/9*Math.PI*0.72)*30-(i>9?(i-9)*7:0), drop=20+i*1.7;
     [-1,1].forEach(function(s){
       ribs+='<path d="M'+(CX+s*10)+' '+ry.toFixed(1)+' C'+(CX+s*(rw+8))+' '+(ry+2).toFixed(1)+' '+(CX+s*(rw+4))+' '+(ry+drop).toFixed(1)+' '+(CX+s*(i<7?13:rw*0.52)).toFixed(1)+' '+(ry+drop+(i<7?8:14)).toFixed(1)+
-      '" fill="none" stroke="#e9dfc6" stroke-width="5.4" stroke-linecap="round"/>'+
+      '" fill="none" stroke="#f0dfb8" stroke-width="6.6" stroke-linecap="round"/>'+
       '<path d="M'+(CX+s*10)+' '+ry.toFixed(1)+' C'+(CX+s*(rw+8))+' '+(ry+2).toFixed(1)+' '+(CX+s*(rw+4))+' '+(ry+drop).toFixed(1)+' '+(CX+s*(i<7?13:rw*0.52)).toFixed(1)+' '+(ry+drop+(i<7?8:14)).toFixed(1)+
       '" fill="none" stroke="#8a7a5c" stroke-width="1" opacity=".55"/>';});}
   var sternum='<path d="M'+(CX-10)+' 120 L'+(CX+10)+' 120 L'+(CX+8)+' 136 L'+(CX+7)+' 196 L'+CX+' 208 L'+(CX-7)+' 196 L'+(CX-8)+' 136Z" '+B+'/>'+
     '<path d="M'+(CX-8)+' 136 L'+(CX+8)+' 136 M'+(CX-7)+' 162 L'+(CX+7)+' 162" stroke="#b3a284" stroke-width="1.2"/>';
-  var clav='<path d="M'+(CX-8)+' 122 C'+(CX-30)+' 112 '+(CX-48)+' 114 '+(CX-60)+' 124" fill="none" stroke="#e9dfc6" stroke-width="6.4" stroke-linecap="round"/>'+
-    '<path d="M'+(CX+8)+' 122 C'+(CX+30)+' 112 '+(CX+48)+' 114 '+(CX+60)+' 124" fill="none" stroke="#e9dfc6" stroke-width="6.4" stroke-linecap="round"/>'+
+  var clav='<path d="M'+(CX-8)+' 122 C'+(CX-30)+' 112 '+(CX-48)+' 114 '+(CX-60)+' 124" fill="none" stroke="#f0dfb8" stroke-width="7.4" stroke-linecap="round"/>'+
+    '<path d="M'+(CX+8)+' 122 C'+(CX+30)+' 112 '+(CX+48)+' 114 '+(CX+60)+' 124" fill="none" stroke="#f0dfb8" stroke-width="7.4" stroke-linecap="round"/>'+
     '<path d="M'+(CX-8)+' 122 C'+(CX-30)+' 112 '+(CX-48)+' 114 '+(CX-60)+' 124 M'+(CX+8)+' 122 C'+(CX+30)+' 112 '+(CX+48)+' 114 '+(CX+60)+' 124" fill="none" stroke="#8a7a5c" stroke-width="1" opacity=".5"/>';
   // pelvis
   var pelvis='';
@@ -473,7 +472,7 @@ function skeletalSVG(){
     return g;}
   var skeleton=spine+ribs+sternum+clav+arm(-1)+arm(1)+pelvis+femur(-1)+femur(1)+lowerLeg(-1)+lowerLeg(1)+skull;
   // ---- joint inset (sagittal knee) ----
-  var joint='<circle cx="322" cy="150" r="66" fill="#fff8ec" stroke="#c9b489" stroke-width="2"/>'+
+  var joint='<circle cx="322" cy="150" r="66" fill="#fff3da" stroke="#a68f5f" stroke-width="2.8"/>'+
     '<g clip-path="url(#skt-jclip)">'+
     '<path d="M292 84 L330 84 L326 138 C324 158 308 170 292 164 C276 158 272 140 280 126 L292 104Z" '+B+'/>'+
     '<path d="M280 138 C288 162 312 170 326 152 C322 168 300 178 286 166 C274 156 272 146 280 138Z" fill="#a8c8d8" stroke="#6d97ab" stroke-width="1.4"/>'+
@@ -490,7 +489,7 @@ function skeletalSVG(){
   var trab='';
   for(i=0;i<22;i++){a=i*2.7;var tx2=322+Math.cos(a)*(8+(i*13)%22),ty2=306+Math.sin(a)*(6+(i*7)%20);
     trab+='<path d="M'+tx2.toFixed(0)+' '+ty2.toFixed(0)+' l'+(Math.cos(a+1)*13).toFixed(0)+' '+(Math.sin(a+1)*11).toFixed(0)+'" stroke="#c9b489" stroke-width="2.4" stroke-linecap="round"/>';}
-  var marrow='<circle cx="322" cy="348" r="66" fill="#fff8ec" stroke="#c9b489" stroke-width="2"/>'+
+  var marrow='<circle cx="322" cy="348" r="66" fill="#fff3da" stroke="#a68f5f" stroke-width="2.8"/>'+
     '<g clip-path="url(#skt-mclip)">'+
     '<path d="M296 286 C284 300 288 322 296 338 L298 414 L346 414 L348 338 C356 322 360 300 348 286 C334 276 310 276 296 286Z" fill="#f3ead2" stroke="#8a7a5c" stroke-width="2"/>'+
     '<path d="M306 296 C298 308 300 324 306 336 L307 414 L337 414 L338 336 C344 324 346 308 338 296 C328 289 316 289 306 296Z" fill="#e8d9b8"/>'+
@@ -501,7 +500,7 @@ function skeletalSVG(){
     '</g><circle cx="322" cy="348" r="66" fill="none" stroke="#c9b489" stroke-width="2"/>';
   return svgOpen('Skeletal system diagram')+
   '<defs>'+
-  '<linearGradient id="skt-bone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbf4e0"/><stop offset="58%" stop-color="#eee0c2"/><stop offset="100%" stop-color="#dcc9a0"/></linearGradient>'+
+  '<linearGradient id="skt-bone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fdf6df"/><stop offset="58%" stop-color="#ecd9ae"/><stop offset="100%" stop-color="#cdb27e"/></linearGradient>'+
   '<linearGradient id="skt-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c0392b"/><stop offset="100%" stop-color="#922b21"/></linearGradient>'+
   '<linearGradient id="skt-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2d06b"/><stop offset="100%" stop-color="#dda92e"/></linearGradient>'+
   '<clipPath id="skt-jclip"><circle cx="322" cy="150" r="64"/></clipPath>'+
@@ -509,19 +508,19 @@ function skeletalSVG(){
   '</defs>'+
   '<ellipse cx="168" cy="514" rx="92" ry="6" fill="#e7dcc8"/>'+
   '<g>'+skeleton+'</g>'+
-  '<g class="svgPart" data-part="0">'+skull+leader(64,44,132,44)+badge(24,38,1)+lab(8,72,'খুলি','Skull')+'</g>'+
-  '<g class="svgPart" data-part="2">'+ribs+sternum+leader(64,168,104,168)+badge(24,162,3)+lab(8,196,'পাঁজর','Ribs')+'</g>'+
-  '<g class="svgPart" data-part="1">'+spine+leader(96,240,140,240)+badge(24,234,2)+labS(8,262,'মেরুদণ্ড','Vertebral Column')+'</g>'+
-  '<g class="svgPart" data-part="3">'+femur(-1)+leader(96,352,126,352)+badge(24,346,4)+lab(8,374,'ফিমার','Femur')+'</g>'+
-  '<g class="svgPart" data-part="4"><circle cx="'+(CX-34)+'" cy="400" r="19" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5 4"/>'+
-    joint+badge(264,34,5)+lab(322,30,'সন্ধি (হাঁটু)','Joint','middle')+
+  '<g class="svgPart" data-part="0">'+skull+leader(62,44,132,44)+badge(24,38,1)+lab(8,72,'খুলি','Skull')+'</g>'+
+  '<g class="svgPart" data-part="2">'+ribs+sternum+leader(62,168,104,168)+badge(24,162,3)+lab(8,196,'পাঁজর','Ribs')+'</g>'+
+  '<g class="svgPart" data-part="1">'+spine+leader(62,240,140,240)+badge(24,234,2)+lab(8,266,'মেরুদণ্ড','Spine')+'</g>'+
+  '<g class="svgPart" data-part="3">'+femur(-1)+leader(62,352,126,352)+badge(24,346,4)+lab(8,374,'ফিমার','Femur')+'</g>'+
+  '<g class="svgPart" data-part="4"><circle cx="'+(CX-34)+'" cy="400" r="19" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-dasharray="6 4"/>'+
+    joint+badge(254,34,5)+lab(322,30,'সন্ধি (হাঁটু)','Joint','middle')+
     '<g class="anno">'+anno(322,232,'Patella · Cartilage · Meniscus','middle',11)+'</g></g>'+
-  '<g class="svgPart" data-part="5"><circle cx="'+(CX+34)+'" cy="352" r="17" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5 4"/>'+
-    marrow+badge(264,438,6)+lab(322,434,'অস্থিমজ্জা','Bone Marrow','middle')+
+  '<g class="svgPart" data-part="5"><circle cx="'+(CX+34)+'" cy="352" r="17" fill="none" stroke="#0f766e" stroke-width="3.2" stroke-dasharray="6 4"/>'+
+    marrow+badge(254,438,6)+lab(322,434,'অস্থিমজ্জা','Bone Marrow','middle')+
     '<g class="anno">'+anno(322,470,'Compact bone · Spongy bone','middle',11)+
     anno(322,486,'লাল marrow · হলুদ marrow','middle',11)+'</g></g>'+
-  '<g class="anno">'+anno(52,146,'Humerus','middle',11)+
-    anno(168,346,'Pelvis','middle',11)+anno(84,442,'Tibia','middle',11)+anno(238,442,'Fibula','middle',11)+
+  '<g class="anno">'+anno(50,146,'Humerus','middle',12.5)+
+    anno(168,346,'Pelvis','middle',12.5)+anno(82,442,'Tibia','middle',12.5)+anno(220,464,'Fibula','middle',12.5)+
     anno(168,512,'','middle',11)+'</g>'+
   '</svg>';
 }
@@ -529,12 +528,12 @@ function skeletalSVG(){
 /* ================= 5. MUSCULAR SYSTEM ================= */
 function muscularSVG(){
   var CX=150,i,k;
-  var M='fill="url(#mu-mus)" stroke="#7f1d24" stroke-width="1.3"';
-  var M2='fill="url(#mu-mus2)" stroke="#7f1d24" stroke-width="1.3"';
+  var M='fill="url(#mu-mus)" stroke="#5f1218" stroke-width="1.7"';
+  var M2='fill="url(#mu-mus2)" stroke="#5f1218" stroke-width="1.7"';
   function fibres(x1,y1,x2,y2,n,spread){
     var s='',dx=x2-x1,dy=y2-y1,px=-dy/Math.hypot(dx,dy),py=dx/Math.hypot(dx,dy);
     for(var j=0;j<n;j++){var o=(j-(n-1)/2)*spread;
-      s+='<path d="M'+(x1+px*o).toFixed(1)+' '+(y1+py*o).toFixed(1)+' Q'+((x1+x2)/2+px*o*1.25).toFixed(1)+' '+((y1+y2)/2+py*o*1.25).toFixed(1)+' '+(x2+px*o*0.55).toFixed(1)+' '+(y2+py*o*0.55).toFixed(1)+'" fill="none" stroke="#e88a8a" stroke-width="1.3" opacity=".55"/>';}
+      s+='<path d="M'+(x1+px*o).toFixed(1)+' '+(y1+py*o).toFixed(1)+' Q'+((x1+x2)/2+px*o*1.25).toFixed(1)+' '+((y1+y2)/2+py*o*1.25).toFixed(1)+' '+(x2+px*o*0.55).toFixed(1)+' '+(y2+py*o*0.55).toFixed(1)+'" fill="none" stroke="#f0a3a3" stroke-width="1.5" opacity=".7"/>';}
     return s;}
   // head & neck muscles
   var head='<ellipse cx="'+CX+'" cy="46" rx="27" ry="34" fill="url(#mu-skin)"/>'+
@@ -599,7 +598,7 @@ function muscularSVG(){
   var body=head+torso+arm(-1)+arm(1)+leg(-1)+leg(1);
   // ---- insets (right column) ----
   function insetPanel(y,n,bn,en){
-    return panel(252,y,140,116)+badge(268,y+17,n)+labS(286,y+13,bn,en);}
+    return panel(252,y,140,116)+badge(268,y+17,n)+labS(289,y+13,bn,en);}
   // cardiac: branching striated cells + intercalated discs
   var cardiac='';
   for(i=0;i<4;i++){var cy=88+i*17;
@@ -619,10 +618,10 @@ function muscularSVG(){
   // tendon: calf muscle -> Achilles tendon -> calcaneus (compact, inside panel)
   var tendon='<path d="M268 300 C258 318 260 338 274 348 C288 357 306 352 312 338 C318 322 310 302 296 296 C284 291 274 292 268 300Z" '+M+'/>'+
     fibres(282,300,292,344,6,5)+
-    '<path d="M292 344 C306 350 320 352 334 350 L352 344 L356 356 L338 364 C322 366 306 362 294 354Z" fill="url(#mu-tendon)" stroke="#b8a88f" stroke-width="1.4"/>'+
+    '<path d="M292 344 C306 350 320 352 334 350 L352 344 L356 356 L338 364 C322 366 306 362 294 354Z" fill="url(#mu-tendon)" stroke="#96835f" stroke-width="2.1"/>'+
     '<path d="M300 350 C316 356 334 355 350 350 M302 357 C318 361 334 360 348 356" fill="none" stroke="#d8cbb2" stroke-width="2.2"/>'+
     '<path d="M350 338 C364 336 376 344 378 354 C379 364 370 370 358 369 L348 366 C342 356 342 344 350 338Z" fill="url(#mu-bone)" stroke="#8a7a5c" stroke-width="1.4"/>'+
-    anno(322,368,'Achilles · পেশি → হাড়','middle',11);
+    anno(322,364,'Achilles · পেশি → হাড়','middle',12.5);
   // ligament: knee front, collateral + cruciate bands bone-to-bone
   var ligament='<path d="M282 386 L366 386 L360 424 C344 434 304 434 288 424Z" fill="url(#mu-bone)" stroke="#8a7a5c" stroke-width="1.5"/>'+
     '<circle cx="306" cy="424" r="17" fill="url(#mu-bone)" stroke="#8a7a5c" stroke-width="1.5"/>'+
@@ -630,15 +629,15 @@ function muscularSVG(){
     '<path d="M288 446 L360 446 L364 486 L284 486Z" fill="url(#mu-bone)" stroke="#8a7a5c" stroke-width="1.5"/>'+
     '<path d="M292 446 C306 438 342 438 356 446 L354 456 C338 449 310 449 294 456Z" fill="#a8c8d8" stroke="#6d97ab"/>'+
     '<ellipse cx="324" cy="428" rx="10" ry="12" fill="#f3ead2" stroke="#8a7a5c" stroke-width="1.4" opacity=".55"/>'+
-    '<path d="M312 420 L340 452 M340 420 L312 452" stroke="#c9a86a" stroke-width="9" stroke-linecap="round"/>'+
+    '<path d="M312 420 L340 452 M340 420 L312 452" stroke="#c9a86a" stroke-width="10.5" stroke-linecap="round"/>'+
     '<path d="M312 420 L340 452 M340 420 L312 452" stroke="#a68f5f" stroke-width="1.5" fill="none"/>'+
-    '<path d="M284 402 L288 462 M364 402 L360 462" stroke="#e8dcc0" stroke-width="8" stroke-linecap="round"/>'+
+    '<path d="M284 402 L288 462 M364 402 L360 462" stroke="#e8dcc0" stroke-width="9.5" stroke-linecap="round"/>'+
     '<path d="M284 402 L288 462 M364 402 L360 462" stroke="#a68f5f" stroke-width="1.5" fill="none"/>'+
     '';
   return svgOpen('Muscular system diagram')+
   '<defs>'+
-  '<linearGradient id="mu-mus" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c94f57"/><stop offset="55%" stop-color="#a8323a"/><stop offset="100%" stop-color="#7f1d24"/></linearGradient>'+
-  '<linearGradient id="mu-mus2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d97a7a"/><stop offset="60%" stop-color="#b84a50"/><stop offset="100%" stop-color="#8e2f32"/></linearGradient>'+
+  '<linearGradient id="mu-mus" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1545e"/><stop offset="55%" stop-color="#ad2f38"/><stop offset="100%" stop-color="#7c161e"/></linearGradient>'+
+  '<linearGradient id="mu-mus2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#de8282"/><stop offset="60%" stop-color="#c04a50"/><stop offset="100%" stop-color="#933036"/></linearGradient>'+
   '<linearGradient id="mu-smooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3a6c8"/><stop offset="100%" stop-color="#b5658f"/></linearGradient>'+
   '<linearGradient id="mu-tendon" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f7f1e2"/><stop offset="50%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e3d7bd"/></linearGradient>'+
   '<linearGradient id="mu-bone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbf4e0"/><stop offset="100%" stop-color="#dcc9a0"/></linearGradient>'+
@@ -646,18 +645,18 @@ function muscularSVG(){
   '</defs>'+
   '<ellipse cx="150" cy="512" rx="86" ry="6" fill="#e7dcc8"/>'+
   '<g class="svgPart" data-part="0">'+body+
-    badge(24,28,1)+lab(44,24,'কঙ্কাল পেশি','Skeletal Muscle')+leader(52,52,120,130)+'</g>'+
-  '<g class="anno">'+anno(44,140,'Deltoid','middle',11)+anno(36,190,'Biceps','middle',11)+
-    anno(150,160,'Pectoralis major','middle',11)+anno(52,330,'Quadriceps','middle',11)+
-    anno(150,320,'Sartorius','middle',11)+anno(56,440,'Tibialis','middle',11)+anno(56,454,'anterior','middle',11)+'</g>'+
+    badge(24,28,1)+lab(46,24,'কঙ্কাল পেশি','Skeletal Muscle')+leader(50,54,118,128)+'</g>'+
+  '<g class="anno">'+anno(42,140,'Deltoid','middle',12.5)+anno(34,190,'Biceps','middle',12.5)+
+    anno(150,160,'Pectoralis major','middle',12.5)+anno(50,330,'Quadriceps','middle',12.5)+
+    anno(150,320,'Sartorius','middle',12.5)+anno(52,440,'Tibialis','middle',12.5)+anno(52,456,'anterior','middle',12.5)+'</g>'+
   '<g class="svgPart" data-part="1">'+insetPanel(8,2,'হৃৎপেশি','Cardiac Muscle')+'<g transform="translate(0 -40)">'+cardiac+'</g>'+
-    '<text x="322" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Intercalated disc</text></g>'+
+    '<text x="322" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">Intercalated disc</text></g>'+
   '<g class="svgPart" data-part="2">'+insetPanel(132,3,'মসৃণ পেশি','Smooth Muscle')+'<g transform="translate(0 -34)">'+smooth+'</g>'+
-    '<text x="322" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">মাকু আকৃতির কোষ · অন্ত্রের দেয়াল</text></g>'+
+    '<text x="322" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">মাকু আকৃতির কোষ · অন্ত্রের দেয়াল</text></g>'+
   '<g class="svgPart" data-part="3">'+insetPanel(256,4,'টেন্ডন','Tendon')+tendon+'</g>'+
-  '<g class="svgPart" data-part="4">'+panel(252,380,140,132)+badge(268,397,5)+labS(286,393,'লিগামেন্ট','Ligament')+
+  '<g class="svgPart" data-part="4">'+panel(252,380,140,132)+badge(268,397,5)+labS(289,393,'লিগামেন্ট','Ligament')+
     '<g transform="translate(58 84) scale(0.82)">'+ligament+'</g>'+
-    '<text x="322" y="502" text-anchor="middle" font-size="11" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">হাড়–হাড় বাঁধন (হাঁটু)</text></g>'+
+    '<text x="322" y="502" text-anchor="middle" font-size="12" font-weight="600" fill="#607d8b" stroke="#fffdf8" stroke-width="3" style="'+FONT+';paint-order:stroke">হাড়–হাড় বাঁধন (হাঁটু)</text></g>'+
   '</svg>';
 }
 

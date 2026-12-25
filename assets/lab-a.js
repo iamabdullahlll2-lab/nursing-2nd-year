@@ -1,26 +1,31 @@
 // Nursing 2nd Year Lab — textbook-মানের লেবেলযুক্ত 2D SVG মেডিকেল ইলাস্ট্রেশন (সব কোডে আঁকা, বাইরের ছবি নয়)
-// Heart, Lungs, Kidney, Brain, Digestive — guided অংশগুলো <g class="svgPart" data-part="N">-এ থাকে।
+// Heart, Lungs, Kidney, Brain, Digestive — guided অংশগুলো <g class="svgPart" data-part="N">-এ থাকে,
+// N = data.js-এর parts ক্রম। viewBox 400x520, বড় আকৃতি + বড় লেবেল (মোবাইলে পড়া যায়)।
 (function(){
 window.LAB2D = window.LAB2D || {};
 const F = "font-family:'Hind Siliguri',sans-serif";
 
 /* ---------- shared helpers ---------- */
-const badge=(x,y,n)=>`<g class="svgBadge"><circle cx="${x}" cy="${y}" r="13" fill="#0f766e" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="${F}">${n}</text></g>`;
-// দুই লাইনের guided লেবেল: বাংলা বড়, English ছোট
-const lab=(x,y,bn,en,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" stroke="#fbf7ef" stroke-width="3.4" paint-order="stroke" style="${F}"><tspan x="${x}" font-size="14.5" font-weight="700" fill="#263238">${bn}</tspan><tspan x="${x}" dy="15" font-size="11.5" font-weight="600" fill="#546e7a">${en}</tspan></text>`;
-// অতিরিক্ত অ্যানাটমি লেবেল (guided নয়)
-const anno=(x,y,t,anchor='start',size=11.5,fill='#607d8b')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="600" fill="${fill}" stroke="#fbf7ef" stroke-width="2.8" paint-order="stroke" style="${F}">${t}</text>`;
-// লিডার লাইন: points = [[x,y],...] শেষ বিন্দুতে ছোট ডট
+// নম্বর badge (r=15) — app.js এর কেন্দ্রে বড় tap-hit বসায়, তাই badge গুলো পরস্পর থেকে দূরে রাখা
+const badge=(x,y,n)=>`<g class="svgBadge"><circle cx="${x}" cy="${y}" r="15" fill="#0f766e" stroke="#fff" stroke-width="3.2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" style="${F}">${n}</text></g>`;
+// দুই লাইনের guided লেবেল: বাংলা 16px bold গাঢ়, English 12.5px, সাদা halo যাতে যেকোনো পটভূমিতে পড়া যায়
+const lab=(x,y,bn,en,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" stroke="#fffdf6" stroke-width="4.2" paint-order="stroke" style="${F}"><tspan x="${x}" font-size="16" font-weight="800" fill="#1c2b33">${bn}</tspan><tspan x="${x}" dy="17" font-size="12.5" font-weight="700" fill="#455a64">${en}</tspan></text>`;
+// অতিরিক্ত অ্যানাটমি লেবেল (guided নয়) — কমপক্ষে 12px, কম সংখ্যায়
+const anno=(x,y,t,anchor='start',size=12.5,fill='#455a64')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${fill}" stroke="#fffdf6" stroke-width="3.6" paint-order="stroke" style="${F}">${t}</text>`;
+// লিডার লাইন: মোটা ও স্পষ্ট, শেষ বিন্দুতে সাদা-ঘেরা ডট
 const lead=pts=>{const p=pts.map(q=>q.join(',')).join(' ');const l=pts[pts.length-1];
-  return `<polyline points="${p}" fill="none" stroke="#78909c" stroke-width="1.3"/><circle cx="${l[0]}" cy="${l[1]}" r="2.6" fill="#0f766e"/>`;};
-// কাগজের পটভূমি + সূক্ষ্ম গ্রিড + ভিনিয়েট
+  return `<polyline points="${p}" fill="none" stroke="#546e7a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${l[0]}" cy="${l[1]}" r="4" fill="#0f766e" stroke="#fff" stroke-width="1.8"/>`;};
+// কাগজের পটভূমি + খুব হালকা গ্রিড
 const bg=p=>`<defs>
-  <radialGradient id="${p}-paper" cx="50%" cy="42%" r="75%">
-    <stop offset="0%" stop-color="#fffdf6"/><stop offset="70%" stop-color="#fbf7ef"/><stop offset="100%" stop-color="#f1e8d8"/>
+  <radialGradient id="${p}-paper" cx="50%" cy="40%" r="78%">
+    <stop offset="0%" stop-color="#fffef9"/><stop offset="68%" stop-color="#fdf8ee"/><stop offset="100%" stop-color="#f3ead9"/>
   </radialGradient>
-  <pattern id="${p}-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-    <path d="M20 0H0V20" fill="none" stroke="#8d6e63" stroke-width="0.6" opacity="0.10"/>
+  <pattern id="${p}-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+    <path d="M25 0H0V25" fill="none" stroke="#8d6e63" stroke-width="0.6" opacity="0.07"/>
   </pattern>
+  <filter id="${p}-sh" x="-8%" y="-8%" width="116%" height="116%">
+    <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#5d4037" flood-opacity="0.22"/>
+  </filter>
 </defs>
 <rect x="0" y="0" width="400" height="520" fill="url(#${p}-paper)"/>
 <rect x="0" y="0" width="400" height="520" fill="url(#${p}-grid)"/>`;
@@ -34,674 +39,654 @@ function dots(cx,cy,rx,ry,n,color,r,seed,op){
 }
 // প্রবাহের তীরচিহ্ন (angle: degree, 0 = ডানে, 90 = নিচে)
 const arrow=(x,y,ang,color,sc)=>{const s=sc||1;
-  return `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})"><path d="M-11 -4.5 L3 -4.5 L3 -10 L15 0 L3 10 L3 4.5 L-11 4.5 Z" fill="${color}" opacity="0.92" stroke="#fff" stroke-width="1.2"/></g>`;};
+  return `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${s})"><path d="M-12 -5 L3 -5 L3 -11 L16 0 L3 11 L3 5 L-12 5 Z" fill="${color}" opacity="0.95" stroke="#fff" stroke-width="1.6"/></g>`;};
 const svgOpen=(label)=>`<svg viewBox="0 0 400 520" style="width:100%;height:auto;display:block" role="img" aria-label="${label}">`;
 
-/* ================= 1. HEART ================= */
+/* ================= 1. HEART =================
+   parts: 0 Right Atrium, 1 Right Ventricle, 2 Left Atrium, 3 Left Ventricle, 4 Aorta, 5 Valves */
 function heartSVG(){
-  const RA='M122 190 C140 172 172 172 184 192 C192 215 190 245 178 262 C160 275 132 268 122 245 C114 225 114 205 122 190 Z';
-  const RV='M124 286 C146 273 182 276 194 296 C200 336 192 386 166 416 C141 399 122 352 120 316 C119 301 120 291 124 286 Z';
-  const LA='M218 185 C240 168 278 175 288 200 C295 225 285 248 262 255 C238 260 218 245 214 220 C212 205 213 193 218 185 Z';
-  const LV='M224 286 C246 274 276 282 284 306 C290 350 278 404 252 436 C234 418 221 370 219 326 C218 306 220 292 224 286 Z';
-  // AV কপাটিকার পাতা (tricuspid 3 + mitral 2) — base স্তর ও guided part দুটোতেই
-  const AVLEAF='<path d="M126 270 C136 284 146 292 154 292 C148 278 138 270 126 270 Z M154 270 C158 286 164 294 172 294 C170 280 164 272 154 270 Z M172 270 C180 282 188 288 194 286 C190 276 182 270 172 270 Z M220 264 C232 282 244 290 252 290 C246 274 234 265 220 264 Z M252 264 C260 280 270 288 280 286 C274 272 264 265 252 264 Z" fill="#f6e3c8" stroke="#8a5a2b" stroke-width="2"/>';
-  // trabeculae — নিলয়ের ভেতরের পেশি-জাল
-  let trab='';const trabPts=[[132,320,168,398],[150,305,185,385],[170,300,196,360],[228,320,252,408],[246,308,268,392],[264,315,282,368]];
-  trabPts.forEach(p=>{trab+=`<path d="M${p[0]} ${p[1]} Q${(p[0]+p[2])/2+7} ${(p[1]+p[3])/2} ${p[2]} ${p[3]}" fill="none" stroke="#7f1d1d" stroke-width="2.4" opacity="0.35"/>`;});
+  const RA='M126 196 C142 176 178 174 191 193 C199 216 197 249 184 265 C163 277 137 270 127 248 C119 230 118 211 126 196 Z';
+  const RV='M128 293 C150 280 185 284 196 305 C201 349 193 406 168 437 C143 418 126 364 124 324 C123 308 124 298 128 293 Z';
+  const LA='M222 192 C244 173 281 181 290 206 C296 233 285 257 260 263 C237 267 219 250 216 224 C214 209 216 198 222 192 Z';
+  const LV='M226 293 C249 280 279 288 286 313 C291 360 279 420 250 453 C233 432 221 379 220 330 C219 312 221 299 226 293 Z';
+  const SIL='M207 161 C169 138 121 151 107 197 C95 239 103 312 126 382 C147 444 191 479 241 489 C259 492 271 479 281 452 C299 404 307 330 303 261 C299 204 282 161 248 147 C233 141 218 148 207 161 Z';
+  // AV কপাটিকার পাতা: tricuspid ৩টি + mitral ২টি (base ও guided part দুটোতেই)
+  const AVLEAF='<path d="M128 272 C138 287 149 295 158 295 C152 280 141 272 128 272 Z M158 272 C162 289 169 297 178 297 C176 282 169 274 158 272 Z M178 272 C186 285 195 291 201 289 C197 278 188 272 178 272 Z M222 266 C235 285 248 293 257 293 C250 276 237 267 222 266 Z M257 266 C266 283 277 291 287 289 C281 274 270 267 257 266 Z" fill="#f8e7c9" stroke="#8a5a2b" stroke-width="2.2" stroke-linejoin="round"/>';
   return svgOpen('হৃৎপিণ্ডের লেবেলযুক্ত চিত্র (Heart)')+bg('h')+`
 <defs>
   <linearGradient id="h-myo" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#b03a3a"/><stop offset="45%" stop-color="#8f1d22"/><stop offset="100%" stop-color="#6d1418"/>
+    <stop offset="0%" stop-color="#b03a3a"/><stop offset="48%" stop-color="#8f1d22"/><stop offset="100%" stop-color="#651114"/>
   </linearGradient>
-  <radialGradient id="h-blue" cx="42%" cy="38%" r="80%">
-    <stop offset="0%" stop-color="#7d9cc4"/><stop offset="60%" stop-color="#4f6f9e"/><stop offset="100%" stop-color="#38557e"/>
+  <radialGradient id="h-blue1" cx="42%" cy="36%" r="82%">
+    <stop offset="0%" stop-color="#8fb4dd"/><stop offset="58%" stop-color="#5b84b8"/><stop offset="100%" stop-color="#3d6196"/>
   </radialGradient>
-  <radialGradient id="h-red" cx="42%" cy="38%" r="80%">
-    <stop offset="0%" stop-color="#e2604f"/><stop offset="60%" stop-color="#c0392b"/><stop offset="100%" stop-color="#96281b"/>
+  <radialGradient id="h-blue2" cx="42%" cy="34%" r="85%">
+    <stop offset="0%" stop-color="#6d97c6"/><stop offset="58%" stop-color="#46699c"/><stop offset="100%" stop-color="#2f4d78"/>
+  </radialGradient>
+  <radialGradient id="h-red1" cx="42%" cy="36%" r="82%">
+    <stop offset="0%" stop-color="#f0836f"/><stop offset="58%" stop-color="#d64541"/><stop offset="100%" stop-color="#a82c26"/>
+  </radialGradient>
+  <radialGradient id="h-red2" cx="42%" cy="34%" r="85%">
+    <stop offset="0%" stop-color="#e2604f"/><stop offset="58%" stop-color="#bc3327"/><stop offset="100%" stop-color="#8c1f18"/>
   </radialGradient>
   <linearGradient id="h-art" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#d64541"/><stop offset="45%" stop-color="#f0836f"/><stop offset="100%" stop-color="#b03030"/>
+    <stop offset="0%" stop-color="#c23b34"/><stop offset="45%" stop-color="#f0836f"/><stop offset="100%" stop-color="#a52b26"/>
   </linearGradient>
   <linearGradient id="h-vein" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#3f6296"/><stop offset="45%" stop-color="#7d9cc4"/><stop offset="100%" stop-color="#33517c"/>
+    <stop offset="0%" stop-color="#3f6296"/><stop offset="45%" stop-color="#85a9d1"/><stop offset="100%" stop-color="#33517c"/>
   </linearGradient>
-  <linearGradient id="h-pulm" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#6a6fae"/><stop offset="45%" stop-color="#9aa0cc"/><stop offset="100%" stop-color="#555a92"/>
-  </linearGradient>
-  <clipPath id="h-clip"><path d="M200 158 C160 140 118 152 104 195 C92 232 100 285 118 340 C135 392 175 438 238 462 C252 467 264 458 272 440 C292 395 304 335 302 272 C300 215 285 170 250 152 C232 143 214 148 200 158 Z"/></clipPath>
+  <clipPath id="h-clip"><path d="${SIL}"/></clipPath>
 </defs>
-<ellipse cx="205" cy="482" rx="118" ry="15" fill="#5d4037" opacity="0.14"/>
+<ellipse cx="207" cy="500" rx="112" ry="12" fill="#5d4037" opacity="0.15"/>
 
-<!-- base: বড় শিরা ও ফুসফুসীয় নালী (guided অংশ নয়, সবসময় দেখা যাবে) -->
+<!-- base: বড় শিরা ও ফুসফুসীয় শিরা -->
 <g>
-  <!-- SVC -->
-  <path d="M124 44 L152 44 L154 172 C146 182 130 182 124 170 Z" fill="url(#h-vein)" stroke="#2c4a73" stroke-width="2"/>
-  <ellipse cx="138" cy="44" rx="14" ry="5" fill="#2c4a73"/>
-  <!-- IVC -->
-  <path d="M84 478 L110 478 L118 262 C108 252 94 254 88 266 Z" fill="url(#h-vein)" stroke="#2c4a73" stroke-width="2"/>
-  <ellipse cx="97" cy="478" rx="13" ry="5" fill="#2c4a73"/>
-  <!-- descending aorta (পেছনে) -->
-  <path d="M284 200 L310 200 L308 300 C300 308 288 306 285 296 Z" fill="url(#h-art)" stroke="#8e2323" stroke-width="2" opacity="0.92"/>
-  <!-- pulmonary veins -->
-  <path d="M292 182 L346 172 L348 192 L294 202 Z" fill="#d98880" stroke="#a85a52" stroke-width="2"/>
-  <path d="M294 222 L348 224 L346 244 L292 240 Z" fill="#d98880" stroke="#a85a52" stroke-width="2"/>
-  <!-- myocardium দেয়াল -->
-  <path d="M200 158 C160 140 118 152 104 195 C92 232 100 285 118 340 C135 392 175 438 238 462 C252 467 264 458 272 440 C292 395 304 335 302 272 C300 215 285 170 250 152 C232 143 214 148 200 158 Z"
-        fill="url(#h-myo)" stroke="#5f1013" stroke-width="2.6"/>
-  <g clip-path="url(#h-clip)">${dots(200,300,105,155,90,'#4a0d10',1.7,11,0.20)}${dots(200,300,105,155,50,'#e88a7a',1.3,23,0.14)}
-    <path d="M118 205 C112 265 122 340 152 400" fill="none" stroke="#fff" stroke-width="13" opacity="0.10" stroke-linecap="round"/>
-    <!-- coronary vessels দেয়ালের ওপর -->
-    <path d="M196 268 C188 330 205 405 240 452" fill="none" stroke="#e8b04b" stroke-width="3.4" opacity="0.75"/>
-    <path d="M196 300 C172 318 150 322 130 316 M200 345 C178 362 158 366 142 360 M206 392 C228 402 248 402 264 394" fill="none" stroke="#e8b04b" stroke-width="2.2" opacity="0.6"/>
+  <path d="M131 36 L163 36 L165 180 C156 190 138 190 132 178 Z" fill="url(#h-vein)" stroke="#2c4a73" stroke-width="2.2"/>
+  <ellipse cx="147" cy="36" rx="16" ry="5.5" fill="#2c4a73"/>
+  <path d="M94 502 L122 502 C124 420 122 340 124 276 C114 264 98 266 93 280 C90 350 91 430 94 502 Z" fill="url(#h-vein)" stroke="#2c4a73" stroke-width="2.2"/>
+  <ellipse cx="108" cy="502" rx="14" ry="5" fill="#2c4a73"/>
+  <path d="M296 214 L344 204 L346 226 L298 234 Z" fill="#e5989b" stroke="#a85a52" stroke-width="2.2"/>
+  <path d="M298 248 L344 250 L342 272 L296 268 Z" fill="#e5989b" stroke="#a85a52" stroke-width="2.2"/>
+</g>
+
+<!-- myocardium দেয়াল + base চেম্বার (part dim হলেও ৪ চেম্বার আলাদা বোঝা যাবে) -->
+<g filter="url(#h-sh)">
+  <path d="${SIL}" fill="url(#h-myo)" stroke="#571013" stroke-width="2.8"/>
+  <g clip-path="url(#h-clip)">${dots(205,315,100,160,80,'#4a0d10',1.8,11,0.18)}
+    <path d="M116 210 C110 275 120 355 152 418" fill="none" stroke="#fff" stroke-width="13" opacity="0.10" stroke-linecap="round"/>
   </g>
-  <!-- base চেম্বার-আভা: guided part dim হলেও ৪ চেম্বার আলাদা বোঝা যাবে -->
   <g pointer-events="none">
-    <path d="${RA}" fill="#5b84b8" opacity="0.68"/>
-    <path d="${RV}" fill="#5b84b8" opacity="0.68"/>
-    <path d="${LA}" fill="#d64541" opacity="0.68"/>
-    <path d="${LV}" fill="#d64541" opacity="0.68"/>
+    <path d="${RA}" fill="url(#h-blue1)"/><path d="${RV}" fill="url(#h-blue2)"/>
+    <path d="${LA}" fill="url(#h-red1)"/><path d="${LV}" fill="url(#h-red2)"/>
   </g>
 </g>
 
 <!-- 0 Right Atrium -->
 <g class="svgPart" data-part="0">
-  <path d="${RA}" fill="url(#h-blue)" stroke="#3d0a0d" stroke-width="5"/>
-  <path d="M128 196 C138 186 158 184 168 192" fill="none" stroke="#dbe7f5" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
-  ${lead([[84,206],[112,210]])}${lab(6,200,'ডান অলিন্দ','Right Atrium')}${badge(110,180,1)}
+  <path d="${RA}" fill="url(#h-blue1)" stroke="#3d0a0d" stroke-width="4.5"/>
+  <path d="M134 198 C146 186 168 184 180 193" fill="none" stroke="#e3eefb" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+  ${lead([[86,208],[120,214]])}${lab(8,202,'ডান অলিন্দ','Right Atrium')}${badge(116,228,1)}
 </g>
 <!-- 1 Right Ventricle -->
 <g class="svgPart" data-part="1">
-  <path d="${RV}" fill="url(#h-blue)" stroke="#3d0a0d" stroke-width="5"/>
-  <ellipse cx="152" cy="352" rx="9" ry="17" fill="#8f2b2b" transform="rotate(-14 152 352)"/>
-  <ellipse cx="182" cy="342" rx="8" ry="15" fill="#8f2b2b" transform="rotate(10 182 342)"/>
-  ${lead([[84,362],[116,356]])}${lab(6,356,'ডান নিলয়','Right Ventricle')}${badge(110,318,2)}
+  <path d="${RV}" fill="url(#h-blue2)" stroke="#3d0a0d" stroke-width="4.5"/>
+  <path d="M136 330 C148 372 156 404 166 428 M152 318 C166 360 176 392 188 414" fill="none" stroke="#1e3a5c" stroke-width="3" opacity="0.4"/>
+  <ellipse cx="150" cy="360" rx="9" ry="18" fill="#7c2226" transform="rotate(-14 150 360)"/>
+  <ellipse cx="182" cy="348" rx="8" ry="16" fill="#7c2226" transform="rotate(10 182 348)"/>
+  ${lead([[86,356],[118,350]])}${lab(8,350,'ডান নিলয়','Right Ventricle')}${badge(120,316,2)}
 </g>
 <!-- 2 Left Atrium -->
 <g class="svgPart" data-part="2">
-  <path d="${LA}" fill="url(#h-red)" stroke="#3d0a0d" stroke-width="5"/>
-  <path d="M226 192 C240 182 262 182 274 192" fill="none" stroke="#ffd9d2" stroke-width="3" opacity="0.55" stroke-linecap="round"/>
-  ${lead([[316,206],[292,210]])}${lab(394,200,'বাম অলিন্দ','Left Atrium','end')}${badge(300,180,3)}
+  <path d="${LA}" fill="url(#h-red1)" stroke="#3d0a0d" stroke-width="4.5"/>
+  <path d="M230 194 C244 183 268 183 280 194" fill="none" stroke="#ffe0d6" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+  ${lead([[314,212],[294,216]])}${lab(392,206,'বাম অলিন্দ','Left Atrium','end')}${badge(290,242,3)}
 </g>
 <!-- 3 Left Ventricle (দেয়াল সবচেয়ে মোটা) -->
 <g class="svgPart" data-part="3">
-  <path d="${LV}" fill="url(#h-red)" stroke="#3d0a0d" stroke-width="9"/>
-  <ellipse cx="240" cy="356" rx="9" ry="18" fill="#8f2b2b" transform="rotate(-10 240 356)"/>
-  <ellipse cx="268" cy="348" rx="8" ry="16" fill="#8f2b2b" transform="rotate(12 268 348)"/>
-  ${lead([[316,362],[294,356]])}${lab(394,356,'বাম নিলয়','Left Ventricle','end')}${badge(302,322,4)}
+  <path d="${LV}" fill="url(#h-red2)" stroke="#4d0d10" stroke-width="10"/>
+  <path d="M232 330 C240 376 246 412 250 440 M262 322 C268 364 270 400 264 430" fill="none" stroke="#5f1410" stroke-width="3" opacity="0.4"/>
+  <ellipse cx="240" cy="362" rx="9" ry="19" fill="#7c2226" transform="rotate(-10 240 362)"/>
+  <ellipse cx="270" cy="354" rx="8" ry="17" fill="#7c2226" transform="rotate(12 270 354)"/>
+  ${lead([[314,356],[294,350]])}${lab(392,350,'বাম নিলয়','Left Ventricle','end')}${badge(296,318,4)}
 </g>
 
-<!-- trabeculae overlay -->
-<g pointer-events="none">${trab}</g>
-
-<!-- septum + AV valve স্তর: সবসময় স্পষ্ট (guided part dim হলেও) -->
+<!-- septum + AV স্তর: সবসময় স্পষ্ট -->
 <g pointer-events="none">
-  <!-- atrium/ventricle-এর মাঝে valve-এর স্তর (annulus) -->
-  <path d="M120 274 C170 264 240 262 290 268" fill="none" stroke="#3d0a0d" stroke-width="14" stroke-linecap="round"/>
-  <path d="M120 274 C170 264 240 262 290 268" fill="none" stroke="#f6e3c8" stroke-width="9" stroke-linecap="round"/>
-  ${AVLEAF}
-  <!-- interventricular + interatrial septum: মোটা স্পষ্ট রেখা -->
-  <path d="M201 188 C203 260 210 360 238 448" fill="none" stroke="#3d0a0d" stroke-width="13" stroke-linecap="round"/>
-  <path d="M201 188 C203 260 210 360 238 448" fill="none" stroke="#ffe9d6" stroke-width="7.5" stroke-linecap="round"/>
-  <!-- চেম্বারের সংক্ষেপ -->
-  <g font-size="15" font-weight="800" fill="#fff" stroke="#263238" stroke-width="3.2" paint-order="stroke" text-anchor="middle" style="${F}">
-    <text x="152" y="234">RA</text><text x="157" y="388">RV</text>
-    <text x="263" y="234">LA</text><text x="253" y="392">LV</text>
+  <path d="M122 276 C172 266 242 264 292 270" fill="none" stroke="#3d0a0d" stroke-width="15" stroke-linecap="round"/>
+  <path d="M122 276 C172 266 242 264 292 270" fill="none" stroke="#f8e7c9" stroke-width="9.5" stroke-linecap="round"/>
+  <path d="M205 186 C207 262 212 360 236 442" fill="none" stroke="#3d0a0d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M205 186 C207 262 212 360 236 442" fill="none" stroke="#ffe9d6" stroke-width="8" stroke-linecap="round"/>
+  <g font-size="16" font-weight="800" fill="#fff" stroke="#263238" stroke-width="3.6" paint-order="stroke" text-anchor="middle" style="${F}">
+    <text x="157" y="234">RA</text><text x="158" y="398">RV</text>
+    <text x="254" y="234">LA</text><text x="253" y="404">LV</text>
   </g>
+</g>
+
+<!-- pulmonary trunk + শাখা (base, aorta-র সামনে) -->
+<g fill="none" stroke-linecap="round">
+  <path d="M186 292 C196 248 210 218 232 198" stroke="#474c7d" stroke-width="31"/>
+  <path d="M186 292 C196 248 210 218 232 198" stroke="#8b91c4" stroke-width="24"/>
+  <path d="M228 200 C196 182 160 174 124 178" stroke="#474c7d" stroke-width="25"/>
+  <path d="M228 200 C196 182 160 174 124 178" stroke="#8b91c4" stroke-width="18"/>
+  <path d="M236 202 C262 186 290 178 316 180" stroke="#474c7d" stroke-width="25"/>
+  <path d="M236 202 C262 186 290 178 316 180" stroke="#8b91c4" stroke-width="18"/>
 </g>
 
 <!-- 4 Aorta -->
 <g class="svgPart" data-part="4">
-  <path d="M236 66 L248 66 L246 96 L238 96 Z M258 60 L271 60 L269 92 L260 92 Z M280 66 L293 68 L288 98 L279 94 Z"
-        fill="url(#h-art)" stroke="#8e2323" stroke-width="1.8"/>
-  <path d="M216 278 L216 132 C216 84 244 58 273 66 C301 74 313 103 311 142 L310 206 L283 206 L285 138 C286 113 274 97 257 95 C242 93 243 108 243 132 L243 278 Z"
-        fill="url(#h-art)" stroke="#8e2323" stroke-width="2.4"/>
-  <path d="M226 260 L226 140 C226 104 244 82 266 80" fill="none" stroke="#ffe0d6" stroke-width="5" opacity="0.55" stroke-linecap="round"/>
-  ${lead([[330,84],[310,90]])}${lab(394,78,'মহাধমনী','Aorta','end')}${badge(318,118,5)}
-</g>
-
-<!-- pulmonary trunk (base, aorta-র সামনে দিয়ে) -->
-<g>
-  <path d="M176 282 C186 240 200 208 222 188 L244 202 C226 224 214 252 206 288 Z" fill="url(#h-pulm)" stroke="#474c7d" stroke-width="2.2"/>
-  <path d="M222 188 C196 172 164 164 132 166 L134 186 C164 186 194 194 214 206 Z" fill="url(#h-pulm)" stroke="#474c7d" stroke-width="2.2"/>
-  <path d="M240 196 C264 180 292 172 318 174 L316 194 C292 194 266 202 248 214 Z" fill="url(#h-pulm)" stroke="#474c7d" stroke-width="2.2"/>
+  <path d="M238 64 L251 64 L249 96 L240 96 Z M261 56 L275 56 L273 90 L263 90 Z M284 64 L298 66 L292 98 L282 93 Z"
+        fill="url(#h-art)" stroke="#8e2323" stroke-width="2"/>
+  <path d="M222 272 L222 134 C222 82 252 54 282 64 C310 73 322 104 320 146 L318 214 L292 214 L294 140 C295 114 282 97 264 95 C248 93 249 110 249 134 L249 272 Z"
+        fill="url(#h-art)" stroke="#8e2323" stroke-width="2.6"/>
+  <path d="M232 254 L232 140 C232 102 252 78 276 76" fill="none" stroke="#ffe0d6" stroke-width="5.5" opacity="0.55" stroke-linecap="round"/>
+  ${lead([[330,86],[318,92]])}${lab(392,80,'মহাধমনী','Aorta','end')}${badge(312,122,5)}
 </g>
 
 <!-- 5 Valves -->
 <g class="svgPart" data-part="5">
-  <!-- tricuspid (3 পাতা) + mitral (2 পাতা) -->
   ${AVLEAF}
-  <!-- aortic semilunar -->
-  <path d="M218 252 C224 262 230 266 236 264 C232 254 226 250 218 252 Z M236 252 C240 262 246 265 252 262 C248 253 242 250 236 252 Z" fill="#f6e3c8" stroke="#b98d5e" stroke-width="1.6"/>
-  <!-- pulmonary semilunar -->
-  <path d="M196 226 C202 234 208 237 214 234 C210 226 203 223 196 226 Z" fill="#e6ddf2" stroke="#8a7fae" stroke-width="1.6"/>
-  <!-- chordae tendineae -->
-  <path d="M154 292 L152 338 M172 294 L182 330 M252 290 L242 340 M272 287 L268 334" stroke="#f1e2c4" stroke-width="1.6"/>
-  ${lead([[308,492],[308,296],[284,288]])}${lab(394,500,'কপাটিকা','Valves','end')}${badge(204,262,6)}
+  <path d="M224 250 C231 261 238 265 245 263 C240 252 233 248 224 250 Z M245 250 C250 261 257 264 264 261 C259 251 252 248 245 250 Z" fill="#f8e7c9" stroke="#8a5a2b" stroke-width="1.8"/>
+  <path d="M196 238 C203 247 210 250 217 247 C212 238 204 235 196 238 Z" fill="#e6ddf2" stroke="#6a6396" stroke-width="1.8"/>
+  <path d="M158 295 L150 344 M178 297 L182 334 M257 293 L240 346 M278 290 L270 338" stroke="#f8e7c9" stroke-width="2"/>
+  ${lead([[84,452],[148,300]])}${lab(8,458,'কপাটিকা','Valves')}${badge(207,276,6)}
 </g>
 
-<!-- রক্তপ্রবাহের তীর + ছোট লেবেল -->
 <g class="anno">
-  ${arrow(138,86,90,'#2f5d9e',0.95)}${arrow(97,392,270,'#2f5d9e',0.95)}
-  ${arrow(230,168,270,'#c0392b',0.95)}${arrow(292,128,55,'#c0392b',0.9)}
-  ${arrow(196,246,300,'#555a92',0.8)}
-  ${anno(116,62,'SVC','end')}${anno(76,448,'IVC','end')}
-  ${lead([[352,150],[322,168]])}${anno(394,144,'Pulmonary artery','end')}
-  ${lead([[352,238],[348,234]])}${anno(394,252,'Pulmonary vein','end')}
-  ${anno(200,512,'নীল = অক্সিজেন-কম রক্ত  •  লাল = অক্সিজেন-সমৃদ্ধ রক্ত','middle',11,'#6d4c41')}
+  ${arrow(147,92,90,'#2f5d9e',0.95)}${arrow(108,430,270,'#2f5d9e',0.95)}
+  ${arrow(236,168,270,'#c0392b',0.95)}${arrow(294,82,78,'#c0392b',0.85)}
+  ${arrow(322,258,180,'#c0392b',0.8)}${arrow(168,322,305,'#555a92',0.8)}
+  ${anno(122,62,'SVC','end',13)}${anno(84,424,'IVC','end',13)}
+  ${lead([[336,150],[316,172]])}${anno(392,144,'Pulmonary artery','end')}
+  ${anno(392,290,'Pulmonary vein','end')}
+  ${anno(392,448,'নীল = অক্সিজেন-কম রক্ত','end',12,'#33517c')}
+  ${anno(392,468,'লাল = অক্সিজেন-সমৃদ্ধ রক্ত','end',12,'#a52b26')}
 </g>
 </svg>`;
 }
 
-/* ================= 2. LUNGS ================= */
+/* ================= 2. LUNGS =================
+   parts: 0 Trachea, 1 Bronchus, 2 Alveoli, 3 Pleura, 4 Diaphragm */
 function lungsSVG(){
-  // bronchial tree — recursive শাখা
   function tree(x,y,ang,len,w,depth,seed){
-    if(depth===0||len<7) return '';
+    if(depth===0||len<8) return '';
     const x2=x+Math.cos(ang)*len, y2=y+Math.sin(ang)*len;
-    let s=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+x2)/2+Math.cos(ang+1.57)*len*0.08).toFixed(1)} ${((y+y2)/2+Math.sin(ang+1.57)*len*0.08).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#a34a44" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="0.85"/>`;
-    const spread=0.42+((seed*37)%10)/38;
-    s+=tree(x2,y2,ang-spread,len*0.74,w*0.72,depth-1,seed+3);
-    s+=tree(x2,y2,ang+spread*0.85,len*0.72,w*0.72,depth-1,seed+7);
-    if(depth===1) s+=`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.4" fill="#e5989b" stroke="#a34a44" stroke-width="1"/>`;
+    let s=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+x2)/2+Math.cos(ang+1.57)*len*0.09).toFixed(1)} ${((y+y2)/2+Math.sin(ang+1.57)*len*0.09).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#9c4438" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="0.9"/>`;
+    const spread=0.44+((seed*37)%10)/40;
+    s+=tree(x2,y2,ang-spread,len*0.75,w*0.72,depth-1,seed+3);
+    s+=tree(x2,y2,ang+spread*0.85,len*0.73,w*0.72,depth-1,seed+7);
+    if(depth===1) s+=`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.8" fill="#f4a9a0" stroke="#9c4438" stroke-width="1.1"/>`;
     return s;
   }
-  // trachea cartilage রিং
-  let rings='';for(let y=52;y<=158;y+=14){rings+=`<path d="M187 ${y} Q200 ${y+7} 213 ${y}" fill="none" stroke="#b08968" stroke-width="3.4"/>`;}
-  // alveoli ইনসেটের আঙুর-গুচ্ছ
-  const sacs=[[292,442,15],[314,452,17],[336,442,15],[302,424,14],[326,424,15],[314,408,13],[288,420,11],[342,420,11],[314,472,14],[294,464,12],[334,464,12]];
-  let alveoli='';sacs.forEach(c=>{alveoli+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#f4a9a0" stroke="#c96f5a" stroke-width="2"/><circle cx="${c[0]-4}" cy="${c[1]-4}" r="${c[2]*0.42}" fill="#fbd3cb" opacity="0.8"/>`;});
-  let cap='';sacs.forEach((c,i)=>{cap+=`<path d="M${c[0]-c[2]} ${c[1]+4} Q${c[0]} ${c[1]-c[2]-5} ${c[0]+c[2]} ${c[1]+3}" fill="none" stroke="${i%2?'#4f6f9e':'#c0392b'}" stroke-width="2.4" opacity="0.85"/>`;});
-  const lungR='M178 188 C152 158 106 152 83 184 C60 216 52 288 58 356 C62 406 81 433 119 439 C151 443 176 430 183 404 C189 358 189 242 178 188 Z';
-  const lungL='M222 188 C249 157 295 153 318 184 C341 216 349 286 343 350 C339 400 321 433 286 439 C256 443 233 429 227 401 C219 371 229 346 221 321 C215 276 214 222 222 188 Z';
+  let rings='';for(let y=54;y<=156;y+=15){rings+=`<path d="M186 ${y} Q200 ${y+8} 214 ${y}" fill="none" stroke="#b08968" stroke-width="3.8"/>`;}
+  const sacs=[[288,448,16],[312,460,18],[336,448,16],[298,428,15],[324,428,16],[312,410,14],[284,422,12],[342,422,12],[312,478,15],[292,470,13],[332,470,13]];
+  let alveoli='';sacs.forEach(c=>{alveoli+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#f09a8a" stroke="#b3543f" stroke-width="2.2"/><circle cx="${c[0]-4}" cy="${c[1]-4}" r="${(c[2]*0.42).toFixed(1)}" fill="#fde0d8" opacity="0.85"/>`;});
+  let cap='';sacs.forEach((c,i)=>{cap+=`<path d="M${c[0]-c[2]} ${c[1]+4} Q${c[0]} ${c[1]-c[2]-6} ${c[0]+c[2]} ${c[1]+3}" fill="none" stroke="${i%2?'#4f6f9e':'#c0392b'}" stroke-width="2.6" opacity="0.9"/>`;});
+  const lungR='M180 186 C152 152 102 146 78 180 C54 214 46 290 52 360 C56 412 78 440 118 446 C152 450 178 436 185 408 C191 360 191 240 180 186 Z';
+  const lungL='M220 186 C248 151 298 147 322 180 C346 214 354 288 348 354 C344 406 324 440 288 446 C258 450 234 435 228 406 C220 374 231 348 222 322 C216 276 214 222 220 186 Z';
   return svgOpen('ফুসফুসের লেবেলযুক্ত চিত্র (Lungs)')+bg('lu')+`
 <defs>
-  <radialGradient id="lu-tissue" cx="45%" cy="35%" r="85%">
-    <stop offset="0%" stop-color="#f2b8ac"/><stop offset="55%" stop-color="#e08a7d"/><stop offset="100%" stop-color="#c05f52"/>
+  <radialGradient id="lu-tissue" cx="45%" cy="32%" r="88%">
+    <stop offset="0%" stop-color="#f4c0b2"/><stop offset="55%" stop-color="#e3917f"/><stop offset="100%" stop-color="#c26152"/>
   </radialGradient>
   <linearGradient id="lu-trach" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#e8c39a"/><stop offset="45%" stop-color="#f7e3c3"/><stop offset="100%" stop-color="#d9ab7c"/>
+    <stop offset="0%" stop-color="#e8c39a"/><stop offset="45%" stop-color="#f9e7c9"/><stop offset="100%" stop-color="#d9ab7c"/>
   </linearGradient>
   <linearGradient id="lu-diaph" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#c65b4e"/><stop offset="100%" stop-color="#8f352b"/>
+    <stop offset="0%" stop-color="#cd6555"/><stop offset="100%" stop-color="#8f352b"/>
   </linearGradient>
   <clipPath id="lu-clipR"><path d="${lungR}"/></clipPath>
   <clipPath id="lu-clipL"><path d="${lungL}"/></clipPath>
 </defs>
-<ellipse cx="200" cy="492" rx="150" ry="13" fill="#5d4037" opacity="0.13"/>
+<ellipse cx="200" cy="500" rx="150" ry="12" fill="#5d4037" opacity="0.14"/>
 
-<!-- ফুসফুসের টিস্যু (base) -->
-<g>
-  <path d="${lungR}" fill="url(#lu-tissue)" fill-opacity="0.92" stroke="#9c4a3f" stroke-width="2.4"/>
-  <path d="${lungL}" fill="url(#lu-tissue)" fill-opacity="0.92" stroke="#9c4a3f" stroke-width="2.4"/>
-  <g clip-path="url(#lu-clipR)">${dots(118,300,58,135,110,'#8e3b31',1.6,31,0.18)}${dots(118,300,58,135,60,'#ffd9d0',1.3,41,0.20)}</g>
-  <g clip-path="url(#lu-clipL)">${dots(284,300,56,135,110,'#8e3b31',1.6,53,0.18)}${dots(284,300,56,135,60,'#ffd9d0',1.3,61,0.20)}</g>
-  <!-- fissure রেখা: ডান ৩ লোব, বাঁ ২ লোব -->
-  <path d="M60 268 C100 258 145 256 184 264" fill="none" stroke="#8e3b31" stroke-width="2.6" opacity="0.75"/>
-  <path d="M182 238 C140 290 98 345 64 398" fill="none" stroke="#8e3b31" stroke-width="2.6" opacity="0.75"/>
-  <path d="M220 242 C262 292 304 346 338 396" fill="none" stroke="#8e3b31" stroke-width="2.6" opacity="0.75"/>
-  <!-- হৃৎপিণ্ডের ছায়া মাঝখানে -->
-  <path d="M200 298 C178 288 162 306 164 334 C166 372 186 412 214 430 C224 436 234 430 238 416 C248 380 244 330 226 308 C218 299 208 301 200 298 Z"
-        fill="#a93226" opacity="0.42" stroke="#7b241c" stroke-width="1.6" stroke-opacity="0.4"/>
-  <!-- পাঁজরের হালকা ইঙ্গিত -->
-  <path d="M52 230 C110 214 290 214 348 230 M50 300 C112 284 288 284 350 300 M54 370 C114 355 286 355 346 370" fill="none" stroke="#d7ccc8" stroke-width="5" opacity="0.35"/>
+<!-- ফুসফুসের টিস্যু + lobe-এর আলাদা টোন (base) -->
+<g filter="url(#lu-sh)">
+  <path d="${lungR}" fill="url(#lu-tissue)" stroke="#9c4a3f" stroke-width="2.6"/>
+  <path d="${lungL}" fill="url(#lu-tissue)" stroke="#9c4a3f" stroke-width="2.6"/>
+  <g clip-path="url(#lu-clipR)">
+    <path d="M40 140 L195 140 L195 266 L40 272 Z" fill="#f6c39a" opacity="0.38"/>
+    <path d="M40 272 L195 266 L195 340 L40 368 Z" fill="#e88a76" opacity="0.30"/>
+    ${dots(116,300,60,140,100,'#8e3b31',1.7,31,0.16)}${dots(116,300,60,140,55,'#ffe0d6',1.4,41,0.20)}
+  </g>
+  <g clip-path="url(#lu-clipL)">
+    <path d="M205 140 L360 140 L360 300 L205 330 Z" fill="#f6c39a" opacity="0.32"/>
+    ${dots(286,300,58,140,100,'#8e3b31',1.7,53,0.16)}${dots(286,300,58,140,55,'#ffe0d6',1.4,61,0.20)}
+  </g>
+  <!-- fissure: ডান ফুসফুস ৩ লোব, বাঁ ফুসফুস ২ লোব -->
+  <path d="M52 270 C98 258 146 256 188 264" fill="none" stroke="#8e3b31" stroke-width="3.2" opacity="0.85"/>
+  <path d="M186 236 C142 292 98 350 62 404" fill="none" stroke="#8e3b31" stroke-width="3.2" opacity="0.85"/>
+  <path d="M218 240 C262 294 306 350 340 402" fill="none" stroke="#8e3b31" stroke-width="3.2" opacity="0.85"/>
+  <!-- মাঝখানে হৃৎপিণ্ডের ছায়া -->
+  <path d="M200 300 C176 290 159 309 161 338 C163 378 184 420 214 438 C225 444 236 437 240 422 C250 384 246 332 227 309 C218 300 209 303 200 300 Z"
+        fill="#a93226" opacity="0.40" stroke="#7b241c" stroke-width="1.8" stroke-opacity="0.4"/>
 </g>
 
 <!-- 1 Bronchus + bronchial tree -->
 <g class="svgPart" data-part="1">
-  <g clip-path="url(#lu-clipR)">${tree(168,214,2.55,42,7,5,3)}${tree(168,214,1.75,40,6.4,5,9)}${tree(166,222,2.05,48,6.2,5,17)}${tree(170,226,1.45,44,5.6,5,21)}</g>
-  <g clip-path="url(#lu-clipL)">${tree(234,218,0.55,42,6.6,5,5)}${tree(234,218,1.35,40,6,5,13)}${tree(236,226,1.05,48,6,5,19)}${tree(232,230,1.65,42,5.4,5,27)}</g>
-  <path d="M200 164 L146 202 L158 220 L206 184 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2.2"/>
-  <path d="M200 164 L254 206 L244 222 L196 184 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2.2"/>
-  <path d="M188 178 L172 192 M176 188 L162 202 M214 180 L228 194 M226 190 L240 204" stroke="#b08968" stroke-width="3"/>
-  ${lead([[76,150],[150,196]])}${lab(6,144,'ব্রংকাস','Bronchus')}${badge(128,182,2)}
+  <g clip-path="url(#lu-clipR)">${tree(166,216,2.55,44,7.5,5,3)}${tree(166,216,1.72,42,6.8,5,9)}${tree(164,224,2.05,50,6.6,5,17)}${tree(168,228,1.42,46,6,5,21)}</g>
+  <g clip-path="url(#lu-clipL)">${tree(236,220,0.55,44,7,5,5)}${tree(236,220,1.38,42,6.4,5,13)}${tree(238,228,1.05,50,6.4,5,19)}${tree(234,232,1.68,44,5.8,5,27)}</g>
+  <path d="M200 162 L142 202 L155 222 L207 184 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2.4"/>
+  <path d="M200 162 L258 204 L247 222 L195 184 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2.4"/>
+  <path d="M186 178 L169 193 M174 189 L159 204 M215 180 L230 195 M228 191 L242 205" stroke="#b08968" stroke-width="3.2"/>
+  ${lead([[84,132],[146,192]])}${lab(8,126,'ব্রংকাস','Bronchus')}${badge(132,176,2)}
 </g>
 
 <!-- 0 Trachea -->
 <g class="svgPart" data-part="0">
-  <path d="M186 38 L214 38 L214 166 C206 174 194 174 186 166 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2.4"/>
+  <path d="M185 36 L215 36 L215 164 C207 173 193 173 185 164 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2.6"/>
   ${rings}
-  <ellipse cx="200" cy="38" rx="14" ry="5" fill="#c99b6d"/>
-  ${lead([[326,76],[216,76]])}${lab(394,70,'শ্বাসনালী','Trachea','end')}${badge(228,52,1)}
+  <ellipse cx="200" cy="36" rx="15" ry="5.5" fill="#c99b6d"/>
+  ${lead([[318,74],[217,74]])}${lab(392,68,'শ্বাসনালী','Trachea','end')}${badge(230,48,1)}
 </g>
 
 <!-- 3 Pleura -->
 <g class="svgPart" data-part="3">
-  <path d="${lungR}" fill="none" stroke="#5b8fa8" stroke-width="3.2" opacity="0.9"/>
-  <path d="${lungL}" fill="none" stroke="#5b8fa8" stroke-width="3.2" opacity="0.9"/>
-  <path d="M178 188 C152 158 106 152 83 184 C58 218 49 290 55 358 C59 410 80 438 119 444" fill="none" stroke="#a8c8d8" stroke-width="1.8" opacity="0.85"/>
-  <path d="M222 188 C249 157 295 153 318 184 C343 218 352 288 346 352 C342 404 323 438 286 444" fill="none" stroke="#a8c8d8" stroke-width="1.8" opacity="0.85"/>
-  ${lead([[64,306],[56,306]])}${lab(6,300,'প্লুরা','Pleura')}${badge(50,338,4)}
+  <path d="${lungR}" fill="none" stroke="#2e7d9b" stroke-width="4" opacity="0.95"/>
+  <path d="${lungL}" fill="none" stroke="#2e7d9b" stroke-width="4" opacity="0.95"/>
+  <path d="M180 186 C152 152 102 146 78 180 C52 216 43 292 49 362 C53 416 76 446 118 452" fill="none" stroke="#a8d4e6" stroke-width="2" opacity="0.9"/>
+  <path d="M220 186 C248 151 298 147 322 180 C348 216 357 290 351 356 C347 410 326 446 288 452" fill="none" stroke="#a8d4e6" stroke-width="2" opacity="0.9"/>
+  ${lead([[44,306],[50,306]])}${lab(12,300,'প্লুরা','Pleura')}${badge(54,340,4)}
 </g>
 
 <!-- 4 Diaphragm -->
 <g class="svgPart" data-part="4">
-  <path d="M42 458 C110 408 290 408 358 458 L358 486 C290 442 110 442 42 486 Z" fill="url(#lu-diaph)" stroke="#7b2d23" stroke-width="2.4"/>
-  <path d="M70 462 C130 426 270 426 330 462 M92 472 C145 442 255 442 308 472" fill="none" stroke="#7b2d23" stroke-width="2" opacity="0.55"/>
-  <ellipse cx="200" cy="438" rx="52" ry="13" fill="#f0dcc0" opacity="0.9"/>
-  <path d="M110 446 L104 474 M150 438 L148 468 M250 438 L252 468 M290 446 L296 474" stroke="#7b2d23" stroke-width="2" opacity="0.45"/>
-  ${lead([[86,492],[76,462]])}${lab(6,500,'মধ্যচ্ছদা','Diaphragm')}${badge(112,452,5)}
+  <path d="M38 462 C108 408 292 408 362 462 L362 492 C292 446 108 446 38 492 Z" fill="url(#lu-diaph)" stroke="#7b2d23" stroke-width="2.6"/>
+  <path d="M68 466 C130 428 270 428 332 466 M92 478 C146 446 254 446 308 478" fill="none" stroke="#7b2d23" stroke-width="2.2" opacity="0.55"/>
+  <ellipse cx="200" cy="440" rx="54" ry="13" fill="#f0dcc0" opacity="0.92"/>
+  ${lead([[68,444],[64,428]])}${lab(12,458,'মধ্যচ্ছদা','Diaphragm')}${badge(104,452,5)}
 </g>
 
-<!-- 2 Alveoli ইনসেট -->
+<!-- 2 Alveoli ইনসেট (বড় করে দেখানো) -->
 <g class="svgPart" data-part="2">
-  <circle cx="314" cy="440" r="66" fill="#fffaf0" stroke="#0f766e" stroke-width="2.6"/>
-  <circle cx="314" cy="440" r="60" fill="#fdf0e9"/>
-  <path d="M272 392 C286 402 296 410 304 420 L292 430 C284 420 276 410 266 402 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2"/>
+  <circle cx="312" cy="440" r="68" fill="#fffaf0" stroke="#0f766e" stroke-width="3"/>
+  <circle cx="312" cy="440" r="61" fill="#fdf0e9"/>
+  <path d="M268 394 C282 404 292 412 300 422 L288 433 C280 422 272 412 262 404 Z" fill="url(#lu-trach)" stroke="#a97c50" stroke-width="2.2"/>
   ${alveoli}${cap}
-  ${lab(314,497,'বায়ুথলি','Alveoli','middle')}${badge(256,396,3)}
+  ${lab(312,356,'বায়ুথলি','Alveoli','middle')}${badge(252,392,3)}
 </g>
 
 <g class="anno">
-  ${anno(118,402,'ডান ফুসফুস • ৩ লোব','middle',11,'#7b2d23')}
-  ${anno(284,196,'বাঁ ফুসফুস • ২ লোব','middle',11,'#7b2d23')}
-  ${anno(200,190,'Carina','middle',10.5)}
-  ${anno(314,364,'বড় করে দেখানো','middle',10.5)}
-  ${anno(340,392,'Capillary','middle',10)}
-  ${arrow(200,96,90,'#0f766e',0.85)}
+  ${anno(112,404,'ডান ফুসফুস • ৩ লোব','middle',12.5,'#7b2d23')}
+  ${anno(290,176,'বাঁ ফুসফুস • ২ লোব','middle',12.5,'#7b2d23')}
+  ${arrow(200,102,90,'#0f766e',0.9)}
 </g>
 </svg>`;
 }
 
-/* ================= 3. KIDNEY ================= */
+/* ================= 3. KIDNEY =================
+   parts: 0 Cortex, 1 Medulla, 2 Nephron, 3 Ureter, 4 Bladder */
 function kidneySVG(){
-  // medulla pyramid — গাঢ় renal column-এর ওপর হালকা গোলাপি-ক্রিম ডোরাকাটা ত্রিভুজ,
-  // ভিত্তি cortex-এর দিকে, papilla (ডগা) renal pelvis-এর দিকে
   const pyramids=[ // [ভিত্তি-কেন্দ্র x,y, papilla x,y, ভিত্তির অর্ধ-প্রস্থ]
-    [182,94,192,150,16],[140,102,176,158,19],[114,142,166,176,19],
-    [108,198,160,198,20],[116,254,166,220,19],[144,298,178,238,19],[186,304,194,246,16]];
+    [178,88,190,148,17],[132,96,172,156,20],[104,138,162,174,20],
+    [98,196,156,196,21],[106,254,162,218,20],[136,300,174,236,20],[182,308,192,244,17]];
   let pyr='',calyx='';
   pyramids.forEach((w,i)=>{
     const bx=w[0],by=w[1],tx=w[2],ty=w[3],hw=w[4];
     const dx=tx-bx,dy=ty-by,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
-    const b1x=bx+nx*hw,b1y=by+ny*hw,b2x=bx-nx*hw,b2y=by-ny*hw;
     const f=n=>n.toFixed(1);
-    // calyx: papilla থেকে pelvis পর্যন্ত ফাঁকা নালী (আগে আঁকা, pyramid-এর নিচে)
-    calyx+=`<path d="M${f(tx+ux*7)} ${f(ty+uy*7)} L${f(tx+ux*30)} ${f(ty+uy*30)}" stroke="#a8834f" stroke-width="13" stroke-linecap="round"/>`
-          +`<path d="M${f(tx+ux*7)} ${f(ty+uy*7)} L${f(tx+ux*30)} ${f(ty+uy*30)}" stroke="#fbf0d4" stroke-width="8.5" stroke-linecap="round"/>`;
-    pyr+=`<path d="M${f(tx)} ${f(ty)} L${f(b1x)} ${f(b1y)} Q${f(bx-ux*7)} ${f(by-uy*7)} ${f(b2x)} ${f(b2y)} Z"
-      fill="${i%2?'#f7e3c8':'#f3d3b8'}" stroke="#8a4a34" stroke-width="2.2" stroke-linejoin="round"/>`;
-    // ডোরা: papilla থেকে ভিত্তির দিকে ছড়ানো রেখা
+    calyx+=`<path d="M${f(tx+ux*8)} ${f(ty+uy*8)} L${f(tx+ux*32)} ${f(ty+uy*32)}" stroke="#a8834f" stroke-width="14" stroke-linecap="round"/>`
+          +`<path d="M${f(tx+ux*8)} ${f(ty+uy*8)} L${f(tx+ux*32)} ${f(ty+uy*32)}" stroke="#fbf0d4" stroke-width="9" stroke-linecap="round"/>`;
+    pyr+=`<path d="M${f(tx)} ${f(ty)} L${f(bx+nx*hw)} ${f(by+ny*hw)} Q${f(bx-ux*8)} ${f(by-uy*8)} ${f(bx-nx*hw)} ${f(by-ny*hw)} Z"
+      fill="${i%2?'#f8e5c9':'#f4d5ba'}" stroke="#8a4a34" stroke-width="2.4" stroke-linejoin="round"/>`;
     [-0.72,-0.36,0,0.36,0.72].forEach(t=>{
-      pyr+=`<line x1="${f(tx+nx*t*3)}" y1="${f(ty+ny*t*3)}" x2="${f(bx+nx*t*hw-ux*3)}" y2="${f(by+ny*t*hw-uy*3)}" stroke="#cf7d63" stroke-width="1.7" opacity="0.85"/>`;
+      pyr+=`<line x1="${f(tx+nx*t*3)}" y1="${f(ty+ny*t*3)}" x2="${f(bx+nx*t*hw-ux*3)}" y2="${f(by+ny*t*hw-uy*3)}" stroke="#cf7d63" stroke-width="1.9" opacity="0.9"/>`;
     });
-    // papilla ডগা + calyx কাপের ফাঁক
-    pyr+=`<circle cx="${f(tx+ux*8)}" cy="${f(ty+uy*8)}" r="8.6" fill="#fbf0d4" stroke="#a8834f" stroke-width="1.8"/>`
-        +`<circle cx="${f(tx)}" cy="${f(ty)}" r="5" fill="#e5987e" stroke="#8a4a34" stroke-width="1.8"/>`;
+    pyr+=`<circle cx="${f(tx+ux*9)}" cy="${f(ty+uy*9)}" r="9.2" fill="#fbf0d4" stroke="#a8834f" stroke-width="2"/>`
+        +`<circle cx="${f(tx)}" cy="${f(ty)}" r="5.4" fill="#e5987e" stroke="#8a4a34" stroke-width="2"/>`;
   });
-  const medullaShape='M172 86 C128 86 104 132 104 196 C104 262 128 314 172 314 C196 314 210 296 212 272 C214 246 202 226 200 198 C202 170 214 150 212 124 C210 100 196 86 172 86 Z';
-  // ভেতরের অংশ (base ও guided medulla part — একই): গাঢ় column পটভূমি + pyramid + pelvis
-  const interior=`<path d="${medullaShape}" fill="url(#k-med)" stroke="#f3d3b8" stroke-width="2.4"/>`
+  const medullaShape='M168 80 C120 80 94 130 94 196 C94 264 120 318 168 318 C194 318 209 298 211 272 C213 245 200 224 198 196 C200 168 213 148 211 120 C209 94 194 80 168 80 Z';
+  const kidneyShape='M170 52 C108 52 70 110 70 196 C70 282 108 344 170 344 C205 344 227 318 230 282 C232 250 216 227 213 196 C216 165 232 144 230 112 C227 76 205 52 170 52 Z';
+  const interior=`<path d="${medullaShape}" fill="url(#k-med)" stroke="#f4d5ba" stroke-width="2.6"/>`
     +calyx+pyr
-    +`<path d="M184 162 C200 156 214 172 215 194 C216 218 206 240 197 254 L188 240 C178 226 174 182 184 162 Z" fill="#fbf0d4" stroke="#a8834f" stroke-width="2.4"/>`;
-  // nephron tubule প্যাঁচ
-  let pct='M306 128 ';for(let i=0;i<=36;i++){const t=i/36;pct+=`L${(306+Math.sin(t*Math.PI*5)*17+t*8).toFixed(1)} ${(128+t*44).toFixed(1)} `;}
-  let dct='M352 172 ';for(let i=0;i<=30;i++){const t=i/30;dct+=`L${(352+Math.sin(t*Math.PI*4.4+1)*14).toFixed(1)} ${(172-t*40).toFixed(1)} `;}
-  // glomerulus গুচ্ছ
-  let glom='';const gc=[[300,104],[314,98],[322,110],[308,116],[294,114],[316,122],[302,90]];
-  gc.forEach((c,i)=>{glom+=`<circle cx="${c[0]}" cy="${c[1]}" r="${9+(i%3)*2}" fill="none" stroke="${i%2?'#4f6f9e':'#c0392b'}" stroke-width="3.4"/>`;});
-  const kidneyShape='M175 60 C118 60 82 114 82 196 C82 278 118 338 175 338 C208 338 228 314 231 280 C233 250 218 228 215 198 C218 168 233 148 231 118 C228 82 208 60 175 60 Z';
+    +`<path d="M182 158 C199 152 214 170 215 194 C216 220 205 242 195 256 L186 242 C176 226 172 178 182 158 Z" fill="#fbf0d4" stroke="#a8834f" stroke-width="2.6"/>`;
+  let pct='M308 140 ';for(let i=0;i<=36;i++){const t=i/36;pct+=`L${(308+Math.sin(t*Math.PI*5)*17+t*8).toFixed(1)} ${(140+t*46).toFixed(1)} `;}
+  let dct='M354 186 ';for(let i=0;i<=30;i++){const t=i/30;dct+=`L${(354+Math.sin(t*Math.PI*4.4+1)*14).toFixed(1)} ${(186-t*42).toFixed(1)} `;}
+  let glom='';[[302,114],[316,108],[324,120],[310,126],[296,124],[318,132],[304,100]].forEach((c,i)=>{
+    glom+=`<circle cx="${c[0]}" cy="${c[1]}" r="${9+(i%3)*2}" fill="none" stroke="${i%2?'#4f6f9e':'#c0392b'}" stroke-width="3.6"/>`;});
   return svgOpen('কিডনির লেবেলযুক্ত চিত্র (Kidney)')+bg('k')+`
 <defs>
-  <radialGradient id="k-cortex" cx="42%" cy="36%" r="85%">
-    <stop offset="0%" stop-color="#a84a3c"/><stop offset="60%" stop-color="#8a3529"/><stop offset="100%" stop-color="#6e271d"/>
+  <radialGradient id="k-cortex" cx="40%" cy="34%" r="86%">
+    <stop offset="0%" stop-color="#b15443"/><stop offset="58%" stop-color="#8a3529"/><stop offset="100%" stop-color="#66241b"/>
   </radialGradient>
-  <radialGradient id="k-med" cx="55%" cy="48%" r="85%">
-    <stop offset="0%" stop-color="#96503c"/><stop offset="100%" stop-color="#74382a"/>
+  <radialGradient id="k-med" cx="55%" cy="48%" r="86%">
+    <stop offset="0%" stop-color="#9c5540"/><stop offset="100%" stop-color="#71362a"/>
   </radialGradient>
   <linearGradient id="k-blad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#f2b8ac"/><stop offset="100%" stop-color="#d98880"/>
+    <stop offset="0%" stop-color="#f4c0b2"/><stop offset="100%" stop-color="#d98880"/>
   </linearGradient>
-  <clipPath id="k-clip"><path d="${kidneyShape}"/></clipPath>
   <clipPath id="k-ringclip"><path clip-rule="evenodd" d="${kidneyShape} ${medullaShape}"/></clipPath>
 </defs>
-<ellipse cx="175" cy="512" rx="105" ry="9" fill="#5d4037" opacity="0.13"/>
+<ellipse cx="172" cy="514" rx="102" ry="8" fill="#5d4037" opacity="0.13"/>
 
-<!-- renal vessels (base) -->
+<!-- renal ধমনী/শিরা (base) -->
 <g>
-  <path d="M214 176 L258 168 L258 184 L216 190 Z" fill="#c0392b" stroke="#8e2323" stroke-width="2"/>
-  <path d="M216 206 L258 208 L258 224 L214 220 Z" fill="#4f6f9e" stroke="#33517c" stroke-width="2"/>
+  <path d="M212 170 L256 161 L256 179 L214 186 Z" fill="#c0392b" stroke="#8e2323" stroke-width="2.2"/>
+  <path d="M214 204 L256 206 L256 224 L212 219 Z" fill="#4f6f9e" stroke="#33517c" stroke-width="2.2"/>
 </g>
 
-<!-- base ভেতরের অংশ: medulla part dim হলেও pyramid/pelvis স্পষ্ট থাকবে -->
-<g pointer-events="none" opacity="0.88">${interior}</g>
+<!-- base ভেতরের অংশ: medulla part dim হলেও pyramid/pelvis স্পষ্ট -->
+<g pointer-events="none" opacity="0.9">${interior}</g>
 
-<!-- 0 Cortex (শুধু বাইরের রিং) -->
+<!-- 0 Cortex (বাইরের রিং) -->
 <g class="svgPart" data-part="0">
-  <path fill-rule="evenodd" d="${kidneyShape} ${medullaShape}" fill="url(#k-cortex)" stroke="#572016" stroke-width="2.6"/>
-  <g clip-path="url(#k-ringclip)">${dots(160,198,82,135,150,'#572016',1.7,71,0.22)}${dots(160,198,82,135,80,'#e8a08a',1.3,83,0.20)}
-    <path d="M96 120 C88 180 92 260 116 312" fill="none" stroke="#fff" stroke-width="11" opacity="0.10" stroke-linecap="round"/></g>
-  ${lead([[72,100],[96,108]])}${lab(6,94,'কর্টেক্স','Cortex')}${badge(100,84,1)}
+  <path fill-rule="evenodd" d="${kidneyShape} ${medullaShape}" fill="url(#k-cortex)" stroke="#4e1c13" stroke-width="2.8"/>
+  <g clip-path="url(#k-ringclip)">${dots(156,198,86,142,160,'#4e1c13',1.8,71,0.22)}${dots(156,198,86,142,85,'#eaa58e',1.4,83,0.20)}
+    <path d="M84 114 C76 178 80 262 106 318" fill="none" stroke="#fff" stroke-width="12" opacity="0.11" stroke-linecap="round"/></g>
+  ${lead([[66,92],[88,100]])}${lab(8,86,'কর্টেক্স','Cortex')}${badge(96,72,1)}
 </g>
 
 <!-- 1 Medulla -->
 <g class="svgPart" data-part="1">
   ${interior}
-  ${lead([[72,222],[122,208]])}${lab(6,216,'মেডুলা','Medulla')}${badge(96,252,2)}
+  ${lead([[66,222],[112,210]])}${lab(8,216,'মেডুলা','Medulla')}${badge(88,262,2)}
 </g>
 
 <!-- 3 Ureter -->
 <g class="svgPart" data-part="3">
-  <path d="M188 246 C198 292 184 330 190 372 C194 398 190 416 186 432 L204 436 C208 404 210 380 205 348 C200 314 208 282 200 250 Z"
-        fill="#f0c4b4" stroke="#b96a5e" stroke-width="2.2"/>
-  <path d="M196 256 C202 300 192 340 197 384 C200 406 197 422 195 432" fill="none" stroke="#d98880" stroke-width="3.4" opacity="0.8"/>
-  <ellipse cx="200" cy="318" rx="9" ry="14" fill="#f7ead2" opacity="0.85"/>
-  ${lead([[252,392],[208,384]])}${lab(258,386,'ইউরেটার','Ureter')}${badge(222,344,4)}
+  <path d="M186 248 C197 296 182 334 189 376 C193 400 189 416 185 430 L205 434 C209 402 211 378 206 346 C201 312 209 280 200 252 Z"
+        fill="#f2c8b8" stroke="#b96a5e" stroke-width="2.4"/>
+  <path d="M195 258 C201 304 191 344 196 386 C199 406 196 420 194 430" fill="none" stroke="#d98880" stroke-width="3.8" opacity="0.85"/>
+  <ellipse cx="199" cy="322" rx="9.5" ry="15" fill="#f9e7a8" opacity="0.9"/>
+  ${lead([[300,404],[212,388]])}${lab(392,398,'ইউরেটার','Ureter','end')}${badge(230,364,4)}
 </g>
 
 <!-- 4 Bladder -->
 <g class="svgPart" data-part="4">
-  <path d="M118 452 C118 420 148 402 186 402 C224 402 254 420 254 452 C254 482 226 498 196 500 L196 514 L178 514 L178 500 C144 498 118 482 118 452 Z"
-        fill="url(#k-blad)" stroke="#a85a52" stroke-width="2.6"/>
-  <path d="M132 458 C132 436 156 420 186 420 C216 420 240 436 240 458 C240 478 218 488 186 488 C154 488 132 478 132 458 Z" fill="#f9e7a8" opacity="0.92"/>
-  <path d="M132 452 C160 442 212 442 240 452" fill="none" stroke="#e5c15c" stroke-width="2.4"/>
-  <path d="M140 428 C160 416 212 416 232 428 M136 472 C158 484 214 484 236 472" fill="none" stroke="#a85a52" stroke-width="2" opacity="0.5"/>
-  <path d="M162 478 L210 478 L186 494 Z" fill="#e5989b" opacity="0.8"/>
-  ${lead([[84,462],[116,458]])}${lab(6,456,'মূত্রথলি','Bladder')}${badge(126,424,5)}
+  <path d="M112 456 C112 422 144 402 184 402 C224 402 256 422 256 456 C256 486 228 502 196 504 L196 516 L174 516 L174 504 C138 502 112 486 112 456 Z"
+        fill="url(#k-blad)" stroke="#a85a52" stroke-width="2.8"/>
+  <path d="M127 460 C127 437 152 421 184 421 C216 421 241 437 241 460 C241 480 218 490 184 490 C150 490 127 480 127 460 Z" fill="#f9e7a8" opacity="0.95"/>
+  <path d="M127 454 C156 444 212 444 241 454" fill="none" stroke="#e5c15c" stroke-width="2.6"/>
+  <path d="M136 430 C158 418 210 418 232 430 M132 476 C155 488 213 488 236 476" fill="none" stroke="#a85a52" stroke-width="2.2" opacity="0.5"/>
+  <path d="M158 480 L210 480 L184 497 Z" fill="#e5989b" opacity="0.85"/>
+  ${lead([[80,464],[110,460]])}${lab(8,458,'মূত্রথলি','Bladder')}${badge(120,426,5)}
 </g>
 
 <!-- 2 Nephron ইনসেট -->
 <g class="svgPart" data-part="2">
-  <rect x="262" y="56" width="132" height="306" rx="16" fill="#fffaf0" stroke="#0f766e" stroke-width="2.6"/>
-  <rect x="268" y="62" width="120" height="294" rx="12" fill="#fdf3e7"/>
-  <!-- afferent / efferent arteriole -->
-  <path d="M270 112 C282 108 290 106 298 104" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
-  <path d="M322 96 C334 88 344 84 354 84" fill="none" stroke="#4f6f9e" stroke-width="4.4" stroke-linecap="round"/>
-  <!-- Bowman's capsule -->
-  <path d="M284 92 C272 112 276 136 296 146 C318 156 340 142 342 118 C343 100 332 86 316 82" fill="none" stroke="#b96a5e" stroke-width="4.4" stroke-linecap="round"/>
+  <rect x="262" y="78" width="132" height="300" rx="16" fill="#fffaf0" stroke="#0f766e" stroke-width="3"/>
+  <rect x="268" y="84" width="120" height="288" rx="12" fill="#fdf3e7"/>
+  <path d="M270 122 C282 118 290 116 298 114" fill="none" stroke="#c0392b" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M324 106 C336 98 346 94 356 94" fill="none" stroke="#4f6f9e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M286 102 C274 122 278 148 298 158 C320 168 342 154 344 130 C345 111 334 96 318 92" fill="none" stroke="#b96a5e" stroke-width="4.8" stroke-linecap="round"/>
   ${glom}
-  <!-- PCT / DCT প্যাঁচ -->
-  <path d="${pct}" fill="none" stroke="#c96f5a" stroke-width="8" stroke-linecap="round"/>
-  <path d="${pct}" fill="none" stroke="#f2b8ac" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="${dct}" fill="none" stroke="#a86a9e" stroke-width="8" stroke-linecap="round"/>
-  <path d="${dct}" fill="none" stroke="#d8b8d4" stroke-width="3.4" stroke-linecap="round"/>
-  <!-- loop of Henle -->
-  <path d="M318 172 L316 292 C316 310 336 310 337 292 L340 176" fill="none" stroke="#c96f5a" stroke-width="9.5" stroke-linecap="round"/>
-  <path d="M318 172 L316 292 C316 310 336 310 337 292 L340 176" fill="none" stroke="#fbd3cb" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- collecting duct -->
-  <path d="M366 140 L366 330" stroke="#8a6d3b" stroke-width="10" stroke-linecap="round"/>
-  <path d="M366 140 L366 330" stroke="#e8cf9a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M354 150 C360 146 363 143 366 140" fill="none" stroke="#a86a9e" stroke-width="6" stroke-linecap="round"/>
-  ${lab(328,42,'নেফ্রন','Nephron','middle')}${badge(268,64,3)}
+  <path d="${pct}" fill="none" stroke="#c96f5a" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="${pct}" fill="none" stroke="#f4c0b2" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="${dct}" fill="none" stroke="#a86a9e" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="${dct}" fill="none" stroke="#debede" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M320 186 L318 306 C318 324 338 324 339 306 L342 190" fill="none" stroke="#c96f5a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M320 186 L318 306 C318 324 338 324 339 306 L342 190" fill="none" stroke="#fde0d8" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M368 152 L368 344" stroke="#8a6d3b" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M368 152 L368 344" stroke="#e8cf9a" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M356 162 C362 158 365 155 368 152" fill="none" stroke="#a86a9e" stroke-width="6.5" stroke-linecap="round"/>
+  ${lab(328,44,'নেফ্রন','Nephron','middle')}${badge(276,96,3)}
 </g>
 
 <g class="anno">
-  ${anno(236,160,'Renal artery','middle',10.5)}${anno(236,240,'Renal vein','middle',10.5)}
-  ${lead([[196,146],[200,168]])}${anno(196,140,'Renal pelvis','middle',10.5,'#8a6d3b')}
-  ${lead([[72,312],[124,272]])}${anno(6,318,'Renal pyramid','start',10.5,'#8a4a34')}
-  ${anno(308,162,'Glomerulus','middle',10)}
-  ${anno(296,196,'PCT','middle',10)}${anno(356,196,'DCT','middle',10)}
-  ${anno(328,338,'Loop of Henle','middle',10)}
-  <text x="384" y="240" text-anchor="middle" font-size="10" font-weight="600" fill="#607d8b" stroke="#fbf7ef" stroke-width="2.8" paint-order="stroke" transform="rotate(90 384 240)" style="${F}">Collecting duct</text>
-  ${arrow(198,300,90,'#d4a017',0.7)}
+  ${anno(234,154,'ধমনী','middle',12.5,'#a52b26')}${anno(234,242,'শিরা','middle',12.5,'#33517c')}
+  ${anno(196,140,'Renal pelvis','middle',12,'#8a6d3b')}
+  ${lead([[66,318],[118,280]])}${anno(8,326,'Renal pyramid','start',12,'#8a4a34')}
+  ${anno(310,176,'Glomerulus','middle',12)}
+  ${anno(296,208,'PCT','middle',12)}${anno(354,208,'DCT','middle',12)}
+  ${anno(328,352,'Loop of Henle','middle',12)}
+  <text x="385" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#8a6d3b" stroke="#fffdf6" stroke-width="3.6" paint-order="stroke" transform="rotate(90 385 250)" style="${F}">Collecting duct</text>
+  ${arrow(199,300,90,'#d4a017',0.72)}
 </g>
 </svg>`;
 }
 
-/* ================= 4. BRAIN ================= */
+/* ================= 4. BRAIN =================
+   parts: 0 Cerebrum, 1 Cerebellum, 2 Brain Stem, 3 Meninges, 4 CSF
+   পাশ থেকে মাথার প্রোফাইল; cerebrum-এ ৪ lobe আলাদা রঙ + gyri ভাঁজ। */
 function brainSVG(){
-  const cerebrum='M105 252 C82 202 92 130 140 92 C185 57 266 51 313 88 C349 116 359 166 346 216 C336 256 306 283 262 291 C210 301 130 294 105 252 Z';
-  // gyri — বাঁকা ভাঁজের রেখা (clipped)
-  let gyri='';
-  const rows=[[105,0],[128,2.1],[151,4.0],[174,1.2],[197,3.3],[220,5.1],[243,2.6],[266,0.7]];
-  rows.forEach((r,ri)=>{
-    let d=`M92 ${r[0]} `;
-    for(let x=92;x<=356;x+=11){
-      const y=r[0]+Math.sin((x-92)/24+r[1])*12.5+Math.sin((x-92)/8.5+r[1]*2)*4.2;
-      d+=`L${x} ${y.toFixed(1)} `;
-    }
-    gyri+=`<path d="${d}" fill="none" stroke="#9a6a72" stroke-width="2.1" opacity="0.52"/>`;
-    let d2=`M100 ${r[0]+11} `;
-    for(let x=100;x<=348;x+=13){
-      const y=r[0]+11+Math.cos((x-100)/21+r[1])*7;
-      d2+=`L${x} ${y.toFixed(1)} `;
-    }
-    gyri+=`<path d="${d2}" fill="none" stroke="#c49aa0" stroke-width="1.6" opacity="0.45"/>`;
-  });
-  let gyriV='';
-  [128,162,196,230,264,298,328].forEach((cx,ci)=>{
-    let d=`M${cx} 62 `;
-    for(let y=62;y<=292;y+=12){d+=`L${(cx+Math.sin((y-62)/23+ci*1.9)*11).toFixed(1)} ${y} `;}
-    gyriV+=`<path d="${d}" fill="none" stroke="#a87880" stroke-width="1.9" opacity="0.42"/>`;
-  });
+  const cerebrum='M112 238 C94 196 100 132 138 96 C176 61 252 52 300 80 C336 101 352 142 346 190 C341 232 318 262 278 274 C226 289 136 282 112 238 Z';
+  const cbShape='M240 324 C248 300 284 290 314 298 C342 306 354 328 346 354 C338 380 312 392 284 388 C254 384 234 356 240 324 Z';
+  // gyri/sulci ভাঁজ — ছোট ছোট বাঁকা রেখা সারা cerebrum জুড়ে (deterministic)
+  let gyri='';let s=1234567;
+  const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};
+  for(let i=0;i<150;i++){
+    const x=104+rnd()*240, y=58+rnd()*222, a=rnd()*Math.PI, l=13+rnd()*17;
+    const x2=x+Math.cos(a)*l, y2=y+Math.sin(a)*l*0.55;
+    const mx=(x+x2)/2-Math.sin(a)*7, my=(y+y2)/2-Math.cos(a)*7;
+    gyri+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#7d4c52" stroke-width="2.3" opacity="0.34" stroke-linecap="round"/>`;
+    gyri+=`<path d="M${(x+1.6).toFixed(1)} ${(y+2.6).toFixed(1)} Q${(mx+1.6).toFixed(1)} ${(my+2.6).toFixed(1)} ${(x2+1.6).toFixed(1)} ${(y2+2.6).toFixed(1)}" fill="none" stroke="#fff" stroke-width="1.7" opacity="0.30" stroke-linecap="round"/>`;
+  }
   // cerebellum folia — সূক্ষ্ম সমান্তরাল ভাঁজ
   let folia='';
-  for(let i=0;i<9;i++){
-    const y=316+i*9;
-    folia+=`<path d="M232 ${y} C268 ${y-7} 318 ${y-7} 352 ${y+2}" fill="none" stroke="#9a6a72" stroke-width="2" opacity="0.75"/>`;
+  for(let i=0;i<10;i++){
+    const y=306+i*8.4;
+    folia+=`<path d="M234 ${y} C268 ${y-8} 320 ${y-8} 354 ${y+2}" fill="none" stroke="#8e5a5e" stroke-width="2.1" opacity="0.8"/>`;
   }
   return svgOpen('মস্তিষ্কের লেবেলযুক্ত চিত্র (Brain)')+bg('br')+`
 <defs>
-  <radialGradient id="br-cere" cx="42%" cy="32%" r="88%">
-    <stop offset="0%" stop-color="#eec9c4"/><stop offset="55%" stop-color="#dfa9a4"/><stop offset="100%" stop-color="#c4847e"/>
-  </radialGradient>
-  <radialGradient id="br-cbell" cx="45%" cy="35%" r="85%">
-    <stop offset="0%" stop-color="#e8bdb6"/><stop offset="100%" stop-color="#bd7f78"/>
+  <linearGradient id="br-skin" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f9e3cd"/><stop offset="100%" stop-color="#eec9a8"/>
+  </linearGradient>
+  <radialGradient id="br-cbell" cx="45%" cy="32%" r="88%">
+    <stop offset="0%" stop-color="#e2a89e"/><stop offset="100%" stop-color="#a96a64"/>
   </radialGradient>
   <linearGradient id="br-stem" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#d99a92"/><stop offset="50%" stop-color="#eec0b8"/><stop offset="100%" stop-color="#c4847e"/>
+    <stop offset="0%" stop-color="#d99a92"/><stop offset="50%" stop-color="#f0c4ba"/><stop offset="100%" stop-color="#c4847e"/>
   </linearGradient>
   <clipPath id="br-clip"><path d="${cerebrum}"/></clipPath>
-  <clipPath id="br-clipCb"><path d="M238 330 C244 306 282 296 314 304 C344 312 356 334 348 360 C340 386 312 398 282 394 C252 390 233 364 238 330 Z"/></clipPath>
+  <clipPath id="br-clipCb"><path d="${cbShape}"/></clipPath>
 </defs>
-<ellipse cx="215" cy="510" rx="120" ry="9" fill="#5d4037" opacity="0.12"/>
+<ellipse cx="215" cy="512" rx="125" ry="8" fill="#5d4037" opacity="0.12"/>
 
-<!-- মুখের হালকা প্রোফাইল + খুলির আউটলাইন (প্রসঙ্গ, base) -->
-<g fill="none" stroke="#b09a86" stroke-width="2.2" opacity="0.85">
-  <path d="M96 96 C74 118 66 150 68 178 C60 192 50 204 52 214 C60 220 64 224 62 232 C68 238 66 246 62 252 C70 258 70 268 66 276 C76 292 92 300 104 298 C100 330 102 380 110 430"/>
-  <path d="M96 96 C130 52 200 34 268 44 C330 53 368 96 366 152 C365 205 344 252 316 282"/>
-  <ellipse cx="84" cy="196" rx="7" ry="4.4" fill="#8d6e63" stroke="none" opacity="0.8"/>
-  <path d="M150 430 L150 505 M250 430 L250 505" stroke="#d7ccc8" stroke-width="3" opacity="0.5"/>
+<!-- মাথার পাশের প্রোফাইল (base প্রসঙ্গ): কপাল-নাক-ঠোঁট-চিবুক-ঘাড়-কাঁধ -->
+<g filter="url(#br-sh)">
+  <path d="M118 78 C96 96 86 124 88 148 C88 158 90 164 88 170 C80 182 66 194 64 202 C63 209 72 212 80 211 C82 218 78 222 76 226 C82 230 82 234 77 238 C83 243 84 248 80 253 C84 264 92 272 104 275 C118 279 132 276 142 268 C138 292 136 330 138 372 L142 438 C118 456 92 478 74 512 L372 512 C352 478 326 452 302 436 L298 330 C330 296 348 244 350 188 C352 124 322 68 262 48 C208 30 148 44 118 78 Z"
+        fill="url(#br-skin)" stroke="#c49a78" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- চোখ, ভ্রু, কান -->
+  <path d="M96 156 C106 150 120 150 128 156" fill="none" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 172 C108 177 118 177 125 172" fill="none" stroke="#6d4c41" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M188 282 C178 282 172 294 175 308 C178 322 188 330 196 326 C204 322 205 306 201 294 C198 286 194 282 188 282 Z"
+        fill="#eec9a8" stroke="#c49a78" stroke-width="2.4"/>
+  <path d="M186 294 C182 302 184 312 190 317" fill="none" stroke="#c49a78" stroke-width="2.2"/>
+  <!-- মেরুদণ্ডের হাড় (ঘাড়ে, হালকা) -->
+  <g fill="#f3e6cf" stroke="#c9b18c" stroke-width="1.8">
+    <rect x="258" y="398" width="27" height="19" rx="4"/><rect x="258" y="424" width="27" height="19" rx="4"/>
+    <rect x="258" y="450" width="27" height="19" rx="4"/><rect x="258" y="476" width="27" height="19" rx="4"/>
+  </g>
 </g>
 
-<!-- 0 Cerebrum -->
+<!-- 0 Cerebrum: ৪ lobe আলাদা রঙে -->
 <g class="svgPart" data-part="0">
-  <path d="${cerebrum}" fill="url(#br-cere)" stroke="#8e5a5e" stroke-width="2.6"/>
+  <path d="${cerebrum}" fill="#e8b4ac" stroke="#8e5a5e" stroke-width="2.8"/>
   <g clip-path="url(#br-clip)">
-    <!-- lobe-এর হালকা আলাদা টোন -->
-    <path d="M80 60 L182 60 L168 300 L80 300 Z" fill="#e8a598" opacity="0.20"/>
-    <path d="M182 40 L302 40 L306 205 L168 205 Z" fill="#d98c8c" opacity="0.17"/>
-    <path d="M118 208 L306 205 L300 305 L118 305 Z" fill="#c98a9e" opacity="0.18"/>
-    <path d="M302 60 L372 60 L372 300 L300 300 L306 205 Z" fill="#b87a8a" opacity="0.20"/>
-    ${gyri}${gyriV}
-    <!-- প্রধান sulcus -->
-    <path d="M196 66 C188 118 186 162 192 206" fill="none" stroke="#7d4c52" stroke-width="3.4" opacity="0.8"/>
-    <path d="M112 222 C170 206 244 204 308 216" fill="none" stroke="#7d4c52" stroke-width="3.4" opacity="0.8"/>
-    <path d="M300 120 C306 158 306 182 304 208" fill="none" stroke="#7d4c52" stroke-width="3" opacity="0.7"/>
-    ${dots(225,175,125,112,70,'#8e5a5e',1.5,97,0.14)}
+    <!-- Frontal (নীল) | Parietal (হলুদ) | Temporal (সবুজ) | Occipital (গোলাপি) -->
+    <path d="M84 40 L204 40 C196 96 190 150 192 206 L84 232 Z" fill="#8fb8dd"/>
+    <path d="M204 40 L296 40 C292 96 290 150 290 200 L192 206 C190 150 196 96 204 40 Z" fill="#f2cd7e"/>
+    <path d="M296 40 L372 40 L372 300 L286 292 C290 210 292 120 296 40 Z" fill="#e58bb1"/>
+    <path d="M84 232 L192 206 L290 200 L286 292 L120 300 C100 278 88 256 84 232 Z" fill="#8fc9a3"/>
+    ${gyri}
+    <!-- প্রধান sulcus সীমানা -->
+    <path d="M204 52 C196 104 191 154 192 206" fill="none" stroke="#6d4c52" stroke-width="4" opacity="0.85"/>
+    <path d="M108 228 C168 208 234 202 290 202" fill="none" stroke="#6d4c52" stroke-width="4" opacity="0.85"/>
+    <path d="M294 66 C291 112 290 156 290 200" fill="none" stroke="#6d4c52" stroke-width="3.6" opacity="0.8"/>
+    <!-- হালকা রক্তনালী (MCA শাখা) -->
+    <path d="M196 238 C186 214 170 196 150 186 M196 238 C204 212 220 194 240 186 M196 238 C196 262 188 274 176 280" fill="none" stroke="#c0392b" stroke-width="2.4" opacity="0.55"/>
   </g>
-  ${lead([[70,72],[118,92]])}${lab(6,66,'সেরিব্রাম','Cerebrum')}${badge(104,116,1)}
+  <path d="${cerebrum}" fill="none" stroke="#8e5a5e" stroke-width="2.8"/>
+  ${lead([[66,58],[106,80]])}${lab(8,52,'সেরিব্রাম','Cerebrum')}${badge(120,98,1)}
 </g>
 
-<!-- 4 CSF — ventricle -->
-<g class="svgPart" data-part="4">
-  <path d="M146 188 C176 158 238 148 282 168 C300 176 308 192 300 204 C286 196 262 186 232 184 C200 182 170 190 154 204 C144 200 140 196 146 188 Z"
-        fill="#7fc4e8" stroke="#3a8fb7" stroke-width="2.2" opacity="0.95"/>
-  <path d="M232 184 C238 214 232 240 214 258 C206 244 208 208 220 188 Z" fill="#7fc4e8" stroke="#3a8fb7" stroke-width="2" opacity="0.95"/>
-  <path d="M252 262 C262 286 268 308 266 330 L252 330 C252 306 248 284 242 268 Z" fill="#7fc4e8" stroke="#3a8fb7" stroke-width="2" opacity="0.95"/>
-  <path d="M238 368 L238 500" stroke="#7fc4e8" stroke-width="5" opacity="0.9"/>
-  ${lead([[332,228],[306,210]])}${lab(394,224,'সিএসএফ','CSF','end')}${badge(312,178,5)}
+<!-- lobe-এর নাম ভেতরে -->
+<g class="anno">
+  ${anno(146,132,'Frontal','middle',13.5,'#274b6d')}
+  ${anno(243,112,'Parietal','middle',13.5,'#7a5510')}
+  ${anno(196,256,'Temporal','middle',13.5,'#1e5c38')}
+  ${anno(317,166,'Occipital','middle',13,'#7d2c50')}
 </g>
 
-<!-- 1 Cerebellum -->
+<!-- thalamus (base) -->
+<ellipse cx="222" cy="216" rx="18" ry="12.5" fill="#cf8474" stroke="#a85a52" stroke-width="2.2" transform="rotate(-12 222 216)"/>
+
+<!-- 1 Cerebellum: cerebrum-এর নিচে ঠিক জায়গায় -->
 <g class="svgPart" data-part="1">
-  <path d="M238 330 C244 306 282 296 314 304 C344 312 356 334 348 360 C340 386 312 398 282 394 C252 390 233 364 238 330 Z"
-        fill="url(#br-cbell)" stroke="#8e5a5e" stroke-width="2.6"/>
+  <path d="${cbShape}" fill="url(#br-cbell)" stroke="#8e5a5e" stroke-width="2.8"/>
   <g clip-path="url(#br-clipCb)">${folia}
-    <!-- arbor vitae -->
-    <path d="M262 352 L300 340 M300 340 L322 326 M300 340 L326 348 M300 340 L318 364 M262 352 L292 366" stroke="#f7e8e2" stroke-width="3.4" fill="none" opacity="0.9"/>
+    <path d="M256 352 C272 346 286 342 300 340 M300 340 L318 328 M300 340 L326 340 M300 340 L318 354 M284 344 L296 330 M284 344 L294 358 M270 348 L280 334 M270 348 L278 362" stroke="#fdf3ec" stroke-width="3" fill="none" opacity="0.95" stroke-linecap="round"/>
   </g>
-  ${lead([[344,414],[330,392]])}${lab(394,420,'সেরিবেলাম','Cerebellum','end')}${badge(350,322,2)}
+  <path d="${cbShape}" fill="none" stroke="#8e5a5e" stroke-width="2.8"/>
+  ${lead([[340,402],[326,382]])}${lab(392,408,'সেরিবেলাম','Cerebellum','end')}${badge(344,316,2)}
 </g>
 
-<!-- 2 Brain Stem -->
+<!-- 2 Brain Stem: midbrain / pons / medulla আলাদা -->
 <g class="svgPart" data-part="2">
-  <path d="M214 282 C232 272 252 280 256 298 L252 322 C268 330 270 356 254 368 L250 424 C249 436 228 436 227 424 L224 372 C206 362 202 334 216 322 L210 300 C208 291 209 286 214 282 Z"
-        fill="url(#br-stem)" stroke="#8e5a5e" stroke-width="2.6"/>
-  <path d="M216 322 C232 314 248 316 256 326 M224 372 C234 366 244 366 250 372" fill="none" stroke="#9a6a72" stroke-width="2.2" opacity="0.8"/>
-  <path d="M227 424 L227 502 C227 510 250 510 250 502 L250 424 Z" fill="url(#br-stem)" stroke="#8e5a5e" stroke-width="2.2"/>
-  <path d="M258 432 L282 432 L282 452 L258 452 Z M258 460 L282 460 L282 480 L258 480 Z M258 488 L282 488 L282 506 L258 506 Z"
-        fill="#e8dcc8" stroke="#b09a86" stroke-width="1.8"/>
-  ${lead([[84,404],[208,356]])}${lab(6,398,'ব্রেইন স্টেম','Brain Stem')}${badge(200,338,3)}
+  <path d="M214 258 C230 248 250 254 255 272 L252 296 C270 304 274 332 258 346 L252 396 C251 410 228 410 227 396 L224 352 C206 344 200 316 214 302 L208 278 C206 268 208 262 214 258 Z"
+        fill="url(#br-stem)" stroke="#8e5a5e" stroke-width="2.8"/>
+  <path d="M252 296 C270 304 274 332 258 346 C246 352 232 352 224 352 C206 344 200 316 214 302 C226 296 240 294 252 296 Z"
+        fill="#c96f5e" opacity="0.85"/>
+  <path d="M212 300 C228 292 244 292 254 298 M224 352 C234 346 246 346 252 352" fill="none" stroke="#8e5a5e" stroke-width="2.4" opacity="0.85"/>
+  <path d="M227 396 L227 502 C227 511 252 511 252 502 L252 396 Z" fill="url(#br-stem)" stroke="#8e5a5e" stroke-width="2.4"/>
+  ${lead([[88,446],[218,404]])}${lab(8,440,'ব্রেইন স্টেম','Brain Stem')}${badge(202,338,3)}
 </g>
 
-<!-- 3 Meninges -->
+<!-- 4 CSF: ventricle ছোট ও স্বাভাবিক C-আকৃতি -->
+<g class="svgPart" data-part="4">
+  <g fill="none" stroke-linecap="round">
+    <path d="M168 182 C196 164 242 160 272 176 C286 184 292 196 288 206" stroke="#1f6f96" stroke-width="17"/>
+    <path d="M168 182 C196 164 242 160 272 176 C286 184 292 196 288 206" stroke="#5fb6e0" stroke-width="12"/>
+    <path d="M252 196 C254 216 248 234 236 246" stroke="#1f6f96" stroke-width="14"/>
+    <path d="M252 196 C254 216 248 234 236 246" stroke="#5fb6e0" stroke-width="9.5"/>
+    <path d="M228 200 L230 232" stroke="#1f6f96" stroke-width="11"/>
+    <path d="M228 200 L230 232" stroke="#5fb6e0" stroke-width="7"/>
+    <path d="M238 262 C246 284 250 302 248 320" stroke="#1f6f96" stroke-width="10"/>
+    <path d="M238 262 C246 284 250 302 248 320" stroke="#5fb6e0" stroke-width="6"/>
+    <path d="M236 392 L236 500" stroke="#5fb6e0" stroke-width="5"/>
+  </g>
+  <path d="M240 322 C250 330 252 342 244 352 C236 342 234 330 240 322 Z" fill="#5fb6e0" stroke="#1f6f96" stroke-width="2.2"/>
+  ${lead([[336,232],[296,210]])}${lab(392,226,'সিএসএফ','CSF','end')}${badge(306,186,5)}
+</g>
+
+<!-- 3 Meninges: খুলির নিচে ৩ স্তর -->
 <g class="svgPart" data-part="3">
-  <path d="M105 252 C82 202 92 130 140 92 C185 57 266 51 313 88 C349 116 359 166 346 216"
-        fill="none" stroke="#d9c7a7" stroke-width="7" opacity="0.95"/>
-  <path d="M100 256 C76 204 86 126 136 86 C183 50 268 44 318 82 C356 111 367 164 353 218"
-        fill="none" stroke="#a98f63" stroke-width="2.4"/>
-  <path d="M238 330 C244 306 282 296 314 304 C344 312 356 334 348 360"
-        fill="none" stroke="#d9c7a7" stroke-width="5" opacity="0.9"/>
-  ${lead([[338,64],[322,80]])}${lab(394,58,'মেনিনজেস','Meninges','end')}${badge(342,96,4)}
+  <path d="M106 242 C86 196 94 126 134 88 C174 50 256 42 308 72 C346 94 362 140 354 192"
+        fill="none" stroke="#b89b62" stroke-width="3" opacity="0.95"/>
+  <path d="M110 240 C92 195 98 130 137 93 C176 56 254 48 304 77 C340 98 355 142 348 191"
+        fill="none" stroke="#e6d3a3" stroke-width="5.5" opacity="0.95"/>
+  <path d="M240 324 C248 300 284 290 314 298 C342 306 354 328 346 354"
+        fill="none" stroke="#e6d3a3" stroke-width="4.5" opacity="0.9"/>
+  <!-- superior sagittal sinus -->
+  <path d="M140 92 C180 56 252 48 302 76" fill="none" stroke="#4f6f9e" stroke-width="4" opacity="0.75"/>
+  ${lead([[336,58],[318,70]])}${lab(392,52,'মেনিনজেস','Meninges','end')}${badge(330,92,4)}
 </g>
 
 <g class="anno">
-  ${anno(138,150,'Frontal','middle',11,'#6d4c52')}
-  ${anno(246,104,'Parietal','middle',11,'#6d4c52')}
-  ${anno(208,262,'Temporal','middle',11,'#6d4c52')}
-  ${anno(314,148,'Occipital','middle',10.5,'#6d4c52')}
-  ${anno(196,352,'Pons','end',11)}
-  ${anno(196,404,'Medulla','end',11)}
-  ${anno(292,472,'Spinal cord','start',11)}
-  ${anno(394,134,'Dura mater','end',10.5)}
-  ${lead([[356,140],[354,158]])}
+  ${anno(196,300,'Midbrain','end',12.5)}
+  ${anno(192,330,'Pons','end',12.5)}
+  ${anno(218,386,'Medulla','end',12.5)}
+  ${anno(292,462,'Spinal cord','start',12.5)}
 </g>
 </svg>`;
 }
 
-/* ================= 5. DIGESTIVE ================= */
+/* ================= 5. DIGESTIVE =================
+   parts: 0 Mouth, 1 Esophagus, 2 Stomach, 3 Small Intestine, 4 Liver, 5 Large Intestine */
 function digestiveSVG(){
-  // small intestine কয়েল — সারি সারি ঢেউ-টিউব
   let coils='';
-  const rowsY=[392,412,432,452];
-  rowsY.forEach((y,ri)=>{
-    let d=`M${ri%2?262:146} ${y} `;
-    for(let x=146;x<=262;x+=8){
-      const xx=ri%2?408-x:x;
-      d+=`L${xx} ${(y+Math.sin((x-146)/13+ri*1.7)*6.5).toFixed(1)} `;
+  [394,414,434,454].forEach((y,ri)=>{
+    let d=`M${ri%2?258:148} ${y} `;
+    for(let x=148;x<=258;x+=8){
+      const xx=ri%2?406-x:x;
+      d+=`L${xx} ${(y+Math.sin((x-148)/13+ri*1.7)*6.5).toFixed(1)} `;
     }
-    coils+=`<path d="${d}" fill="none" stroke="#b96a5e" stroke-width="17" stroke-linecap="round"/>`;
-    coils+=`<path d="${d}" fill="none" stroke="#e5989b" stroke-width="12.5" stroke-linecap="round"/>`;
-    coils+=`<path d="${d}" fill="none" stroke="#fbd3cb" stroke-width="4" stroke-linecap="round" opacity="0.75"/>`;
+    coils+=`<path d="${d}" fill="none" stroke="#a85a52" stroke-width="18" stroke-linecap="round"/>`;
+    coils+=`<path d="${d}" fill="none" stroke="#e89a92" stroke-width="13" stroke-linecap="round"/>`;
+    coils+=`<path d="${d}" fill="none" stroke="#fde0d8" stroke-width="4.2" stroke-linecap="round" opacity="0.8"/>`;
   });
-  // large intestine haustra খাঁজ
   let haustra='';
-  for(let y=372;y<=448;y+=17){
-    haustra+=`<path d="M112 ${y} Q126 ${y+6} 140 ${y}" fill="none" stroke="#8e4a3a" stroke-width="2.6" opacity="0.7"/>`;
-    haustra+=`<path d="M266 ${y} Q280 ${y+6} 294 ${y}" fill="none" stroke="#8e4a3a" stroke-width="2.6" opacity="0.7"/>`;
+  for(let y=382;y<=446;y+=16){
+    haustra+=`<path d="M112 ${y} Q126 ${y+6} 140 ${y}" fill="none" stroke="#7e3b2c" stroke-width="2.8" opacity="0.75"/>`;
+    haustra+=`<path d="M268 ${y} Q282 ${y+6} 296 ${y}" fill="none" stroke="#7e3b2c" stroke-width="2.8" opacity="0.75"/>`;
   }
-  for(let x=150;x<=258;x+=18){
-    haustra+=`<path d="M${x} 342 Q${x+6} 356 ${x} 370" fill="none" stroke="#8e4a3a" stroke-width="2.6" opacity="0.7"/>`;
+  for(let x=152;x<=256;x+=17){
+    haustra+=`<path d="M${x} 352 Q${x+6} 366 ${x} 380" fill="none" stroke="#7e3b2c" stroke-width="2.8" opacity="0.75"/>`;
   }
-  // দাঁত
-  let teeth='';for(let i=0;i<6;i++){teeth+=`<rect x="${182+i*6.4}" y="98" width="5.4" height="8" rx="1.6" fill="#fffdf6" stroke="#d7ccc8" stroke-width="0.8"/>`;}
+  let teeth='';for(let i=0;i<6;i++){teeth+=`<rect x="${181+i*6.6}" y="97" width="5.6" height="8.5" rx="1.6" fill="#fffdf6" stroke="#d7ccc8" stroke-width="0.8"/>`;}
   return svgOpen('পরিপাকতন্ত্রের লেবেলযুক্ত চিত্র (Digestive System)')+bg('dg')+`
 <defs>
-  <radialGradient id="dg-liver" cx="40%" cy="32%" r="88%">
-    <stop offset="0%" stop-color="#a84a3c"/><stop offset="60%" stop-color="#7e2f24"/><stop offset="100%" stop-color="#5e2018"/>
+  <radialGradient id="dg-liver" cx="40%" cy="30%" r="90%">
+    <stop offset="0%" stop-color="#b15443"/><stop offset="58%" stop-color="#7e2f24"/><stop offset="100%" stop-color="#571d15"/>
   </radialGradient>
-  <radialGradient id="dg-stomach" cx="42%" cy="34%" r="88%">
-    <stop offset="0%" stop-color="#f0a49a"/><stop offset="60%" stop-color="#d97762"/><stop offset="100%" stop-color="#b3543f"/>
+  <radialGradient id="dg-stomach" cx="42%" cy="32%" r="90%">
+    <stop offset="0%" stop-color="#f4b0a2"/><stop offset="58%" stop-color="#dd7f68"/><stop offset="100%" stop-color="#b3543f"/>
   </radialGradient>
   <linearGradient id="dg-eso" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#d98880"/><stop offset="50%" stop-color="#f2b8ac"/><stop offset="100%" stop-color="#c96f5a"/>
+    <stop offset="0%" stop-color="#d98880"/><stop offset="50%" stop-color="#f4c0b2"/><stop offset="100%" stop-color="#c96f5a"/>
   </linearGradient>
 </defs>
 
 <!-- শরীরের হালকা সিলুয়েট (base) -->
 <g>
-  <ellipse cx="200" cy="76" rx="54" ry="60" fill="#f3e2d3" fill-opacity="0.65" stroke="#d9bda6" stroke-width="2.2"/>
-  <path d="M182 128 L182 152 C140 158 112 176 106 208 L102 500 L298 500 L294 208 C288 176 260 158 218 152 L218 128 C206 138 194 138 182 128 Z"
-        fill="#f3e2d3" fill-opacity="0.5" stroke="#d9bda6" stroke-width="2.2"/>
-  <ellipse cx="178" cy="70" rx="10" ry="6" fill="none" stroke="#b09a86" stroke-width="1.8"/>
-  <ellipse cx="222" cy="70" rx="10" ry="6" fill="none" stroke="#b09a86" stroke-width="1.8"/>
-  <circle cx="178" cy="70" r="3" fill="#6d4c41" opacity="0.65"/>
-  <circle cx="222" cy="70" r="3" fill="#6d4c41" opacity="0.65"/>
-  <path d="M150 44 C172 26 228 26 250 44 C228 34 172 34 150 44 Z" fill="#8d6e63" opacity="0.55"/>
-  <path d="M200 76 L196 90 Q200 94 205 90" fill="none" stroke="#c4a186" stroke-width="2"/>
-  <!-- diaphragm -->
-  <path d="M106 262 C150 238 250 238 294 262" fill="none" stroke="#b96a5e" stroke-width="3" opacity="0.55"/>
-  <!-- ফুসফুসের হালকা ছায়া -->
-  <path d="M126 180 C112 200 110 232 122 252 C138 258 156 250 160 232 C164 208 152 182 136 174 Z" fill="#e8a598" opacity="0.35"/>
-  <path d="M274 180 C288 200 290 232 278 252 C262 258 244 250 240 232 C236 208 248 182 264 174 Z" fill="#e8a598" opacity="0.35"/>
+  <ellipse cx="200" cy="74" rx="55" ry="61" fill="#f6e3d3" fill-opacity="0.7" stroke="#d9bda6" stroke-width="2.4"/>
+  <path d="M181 126 L181 152 C138 158 110 178 104 212 L100 512 L300 512 L296 212 C290 178 262 158 219 152 L219 126 C207 137 193 137 181 126 Z"
+        fill="#f6e3d3" fill-opacity="0.55" stroke="#d9bda6" stroke-width="2.4"/>
+  <path d="M148 42 C172 24 228 24 252 42 C228 32 172 32 148 42 Z" fill="#8d6e63" opacity="0.55"/>
+  <path d="M164 60 C172 55 183 55 190 60 M210 60 C217 55 228 55 236 60" fill="none" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="177" cy="70" r="3.6" fill="#4e342e"/>
+  <circle cx="223" cy="70" r="3.6" fill="#4e342e"/>
+  <path d="M200 74 L196 89 Q200 93 205 89" fill="none" stroke="#c4a186" stroke-width="2"/>
+  <path d="M104 266 C150 240 250 240 296 266" fill="none" stroke="#b96a5e" stroke-width="3.2" opacity="0.5"/>
+  <path d="M124 182 C110 203 108 236 121 256 C137 262 156 253 160 234 C164 209 152 182 135 174 Z" fill="#e8a598" opacity="0.35"/>
+  <path d="M276 182 C290 203 292 236 279 256 C263 262 244 253 240 234 C236 209 248 182 265 174 Z" fill="#e8a598" opacity="0.35"/>
 </g>
 
 <!-- 1 Esophagus -->
 <g class="svgPart" data-part="1">
-  <path d="M191 122 L209 122 L208 262 C208 272 192 272 192 262 Z" fill="url(#dg-eso)" stroke="#a85a52" stroke-width="2.2"/>
-  <path d="M192 150 Q200 156 208 150 M192 182 Q200 188 208 182 M192 214 Q200 220 208 214 M192 244 Q200 250 208 244" fill="none" stroke="#a85a52" stroke-width="2" opacity="0.6"/>
-  ${lead([[318,190],[212,190]])}${lab(394,184,'খাদ্যনালী','Esophagus','end')}${badge(220,168,2)}
-</g>
-
-<!-- 0 Mouth -->
-<g class="svgPart" data-part="0">
-  <ellipse cx="200" cy="106" rx="24" ry="13" fill="#7b2d23"/>
-  <path d="M178 100 C188 92 212 92 222 100 C212 96 188 96 178 100 Z" fill="#c0392b"/>
-  ${teeth}
-  <path d="M184 114 C192 106 208 106 216 114 C210 121 190 121 184 114 Z" fill="#e5989b" stroke="#c96f5a" stroke-width="1.6"/>
-  <ellipse cx="168" cy="114" rx="6" ry="9" fill="#f0d9a8" stroke="#c4a26a" stroke-width="1.6" opacity="0.9"/>
-  <ellipse cx="232" cy="114" rx="6" ry="9" fill="#f0d9a8" stroke="#c4a26a" stroke-width="1.6" opacity="0.9"/>
-  ${lead([[76,100],[150,104]])}${lab(6,94,'মুখ','Mouth')}${badge(146,84,1)}
+  <path d="M190 120 L210 120 L209 260 C209 271 191 271 191 260 Z" fill="url(#dg-eso)" stroke="#a85a52" stroke-width="2.4"/>
+  <path d="M191 150 Q200 156 209 150 M191 183 Q200 189 209 183 M191 216 Q200 222 209 216 M191 246 Q200 252 209 246" fill="none" stroke="#a85a52" stroke-width="2.2" opacity="0.65"/>
+  ${lead([[318,190],[212,190]])}${lab(392,184,'খাদ্যনালী','Esophagus','end')}${badge(226,162,2)}
 </g>
 
 <!-- 5 Large Intestine (ফ্রেম) -->
 <g class="svgPart" data-part="5">
-  <path d="M126 462 L126 368 C126 352 140 344 158 344 L246 344 C266 344 280 354 280 372 L280 448 C280 468 262 476 244 472 C228 468 220 478 208 486"
-        fill="none" stroke="#8e4a3a" stroke-width="29" stroke-linecap="round"/>
-  <path d="M126 462 L126 368 C126 352 140 344 158 344 L246 344 C266 344 280 354 280 372 L280 448 C280 468 262 476 244 472 C228 468 220 478 208 486"
-        fill="none" stroke="#c96f5a" stroke-width="23" stroke-linecap="round"/>
-  <path d="M126 462 L126 368 C126 352 140 344 158 344 L246 344 C266 344 280 354 280 372 L280 448"
-        fill="none" stroke="#e8a08a" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+  <path d="M126 464 L126 380 C126 362 142 352 162 352 L244 352 C266 352 282 363 282 383 L282 450 C282 471 263 479 245 475 C229 471 220 481 208 489"
+        fill="none" stroke="#7e3b2c" stroke-width="31" stroke-linecap="round"/>
+  <path d="M126 464 L126 380 C126 362 142 352 162 352 L244 352 C266 352 282 363 282 383 L282 450 C282 471 263 479 245 475 C229 471 220 481 208 489"
+        fill="none" stroke="#cd7557" stroke-width="24" stroke-linecap="round"/>
+  <path d="M126 464 L126 380 C126 362 142 352 162 352 L244 352 C266 352 282 363 282 383 L282 450"
+        fill="none" stroke="#eda88c" stroke-width="7.5" stroke-linecap="round" opacity="0.75"/>
   ${haustra}
-  <!-- cecum + appendix + rectum -->
-  <ellipse cx="126" cy="466" rx="17" ry="15" fill="#c96f5a" stroke="#8e4a3a" stroke-width="2.2"/>
-  <path d="M118 478 C112 490 114 500 122 504" fill="none" stroke="#b3543f" stroke-width="6" stroke-linecap="round"/>
-  <path d="M196 484 L214 484 L212 512 L198 512 Z" fill="#c96f5a" stroke="#8e4a3a" stroke-width="2.2"/>
-  ${lead([[92,424],[110,420]])}${lab(6,418,'বৃহদান্ত্র','Large Intestine')}${badge(106,392,6)}
-</g>
-
-<!-- 4 Liver + gallbladder -->
-<g class="svgPart" data-part="4">
-  <path d="M108 272 C106 248 138 233 186 234 C232 235 270 248 274 262 C270 284 236 299 186 300 C140 301 110 292 108 272 Z"
-        fill="url(#dg-liver)" stroke="#4e1a12" stroke-width="2.6"/>
-  <path d="M196 238 C192 258 192 280 196 298" fill="none" stroke="#4e1a12" stroke-width="2.4" opacity="0.65"/>
-  ${dots(180,268,78,26,55,'#3d140d',1.6,101,0.22)}
-  <path d="M122 254 C150 244 210 242 252 252" fill="none" stroke="#fff" stroke-width="8" opacity="0.12" stroke-linecap="round"/>
-  <path d="M150 296 C142 308 144 322 154 326 C166 330 174 318 168 304 C164 294 156 290 150 296 Z" fill="#5a8a4a" stroke="#3d6332" stroke-width="2.2"/>
-  ${lead([[80,262],[106,264]])}${lab(6,256,'যকৃৎ','Liver')}${badge(112,240,5)}
-</g>
-
-<!-- 2 Stomach -->
-<g class="svgPart" data-part="2">
-  <path d="M238 262 C262 252 292 264 298 292 C303 320 292 348 266 358 C246 365 228 356 224 340 C221 328 230 318 228 304 C226 286 228 270 238 262 Z"
-        fill="url(#dg-stomach)" stroke="#8e4a3a" stroke-width="2.6"/>
-  <path d="M246 278 C262 272 282 280 288 296 M244 300 C260 294 282 300 288 314 M248 324 C262 320 278 324 284 334" fill="none" stroke="#a85a52" stroke-width="2.4" opacity="0.7"/>
-  <path d="M228 332 C218 340 210 348 208 358 L226 364 C228 354 230 344 234 338 Z" fill="#e5989b" stroke="#a85a52" stroke-width="2"/>
-  ${lead([[318,302],[300,300]])}${lab(394,296,'পাকস্থলী','Stomach','end')}${badge(304,272,3)}
-</g>
-
-<!-- pancreas (base) -->
-<g>
-  <path d="M178 360 C206 350 248 348 272 356 C278 364 272 374 256 376 C228 379 196 376 182 370 C174 367 172 363 178 360 Z"
-        fill="#f0d9a8" stroke="#c4a26a" stroke-width="2.2"/>
-  ${dots(226,364,42,9,26,'#c4a26a',1.7,113,0.5)}
+  <ellipse cx="126" cy="468" rx="18" ry="16" fill="#cd7557" stroke="#7e3b2c" stroke-width="2.4"/>
+  <path d="M117 481 C111 493 113 503 122 507" fill="none" stroke="#b3543f" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M195 487 L215 487 L213 514 L197 514 Z" fill="#cd7557" stroke="#7e3b2c" stroke-width="2.4"/>
+  ${lead([[84,424],[108,420]])}${lab(8,418,'বৃহদান্ত্র','Large Intestine')}${badge(110,392,6)}
 </g>
 
 <!-- 3 Small Intestine -->
 <g class="svgPart" data-part="3">
   ${coils}
-  ${lead([[318,438],[268,434]])}${lab(394,432,'ক্ষুদ্রান্ত্র','Small Intestine','end')}${badge(272,404,4)}
+  ${lead([[318,438],[266,434]])}${lab(392,432,'ক্ষুদ্রান্ত্র','Small Intestine','end')}${badge(270,402,4)}
+</g>
+
+<!-- pancreas (base, পাকস্থলীর পেছনে) -->
+<g>
+  <path d="M172 356 C202 345 248 343 274 352 C281 360 274 371 257 373 C228 376 192 373 178 367 C169 363 166 359 172 356 Z"
+        fill="#f0d9a8" stroke="#c4a26a" stroke-width="2.4"/>
+  ${dots(224,360,44,9,28,'#c4a26a',1.8,113,0.55)}
+</g>
+
+<!-- 4 Liver + gallbladder -->
+<g class="svgPart" data-part="4">
+  <path d="M104 276 C101 248 136 232 188 233 C236 234 274 248 278 264 C274 288 238 304 188 305 C140 306 106 297 104 276 Z"
+        fill="url(#dg-liver)" stroke="#47170f" stroke-width="2.8"/>
+  <path d="M198 237 C194 258 194 282 198 302" fill="none" stroke="#47170f" stroke-width="2.6" opacity="0.65"/>
+  ${dots(182,270,80,27,60,'#3d140d',1.7,101,0.22)}
+  <path d="M120 256 C150 245 214 243 256 254" fill="none" stroke="#fff" stroke-width="8.5" opacity="0.12" stroke-linecap="round"/>
+  <path d="M148 300 C140 313 142 328 153 332 C166 336 175 323 168 308 C164 297 155 293 148 300 Z" fill="#5a8a4a" stroke="#3d6332" stroke-width="2.4"/>
+  ${lead([[74,266],[102,268]])}${lab(8,260,'যকৃৎ','Liver')}${badge(112,242,5)}
+</g>
+
+<!-- 2 Stomach -->
+<g class="svgPart" data-part="2">
+  <path d="M240 262 C266 251 298 264 304 294 C309 324 297 353 269 363 C248 370 229 360 225 343 C222 330 232 320 230 305 C228 286 230 269 240 262 Z"
+        fill="url(#dg-stomach)" stroke="#8e4a3a" stroke-width="2.8"/>
+  <path d="M248 280 C265 274 286 282 292 299 M246 303 C263 297 286 303 292 318 M250 328 C265 324 282 328 288 338" fill="none" stroke="#a85a52" stroke-width="2.6" opacity="0.75"/>
+  <path d="M228 336 C217 344 209 353 207 363 L226 369 C228 358 231 348 235 341 Z" fill="#e89a92" stroke="#a85a52" stroke-width="2.2"/>
+  ${lead([[320,304],[306,302]])}${lab(392,298,'পাকস্থলী','Stomach','end')}${badge(308,274,3)}
+</g>
+
+<!-- 0 Mouth -->
+<g class="svgPart" data-part="0">
+  <ellipse cx="200" cy="105" rx="25" ry="13.5" fill="#7b2d23"/>
+  <path d="M177 99 C188 91 212 91 223 99 C212 95 188 95 177 99 Z" fill="#c0392b"/>
+  ${teeth}
+  <path d="M183 114 C192 106 208 106 217 114 C210 121 190 121 183 114 Z" fill="#e89a92" stroke="#c96f5a" stroke-width="1.8"/>
+  <ellipse cx="168" cy="120" rx="5.5" ry="8.5" fill="#f0d9a8" stroke="#c4a26a" stroke-width="1.8"/>
+  <ellipse cx="232" cy="120" rx="5.5" ry="8.5" fill="#f0d9a8" stroke="#c4a26a" stroke-width="1.8"/>
+  ${lead([[74,98],[152,102]])}${lab(8,92,'মুখ','Mouth')}${badge(148,80,1)}
 </g>
 
 <g class="anno">
-  ${anno(220,140,'Pharynx','start',11)}
-  ${lead([[76,326],[146,314]])}${anno(6,330,'Gallbladder','start',11)}
-  ${lead([[330,368],[276,364]])}${anno(394,372,'Pancreas','end',11)}
-  ${anno(6,492,'Appendix','start',11)}
-  ${lead([[330,496],[216,498]])}${anno(394,500,'Rectum','end',11)}
-  ${arrow(200,168,90,'#e67e22',0.75)}${arrow(200,232,90,'#e67e22',0.75)}
-  ${arrow(262,330,140,'#e67e22',0.7)}${arrow(204,422,0,'#e67e22',0.65)}
-  ${arrow(126,404,90,'#e67e22',0.65)}${arrow(280,404,90,'#e67e22',0.65)}
+  ${anno(220,138,'Pharynx','start',12.5)}
+  ${lead([[74,330],[142,322]])}${anno(8,336,'Gallbladder','start',12.5)}
+  ${lead([[330,368],[278,362]])}${anno(392,374,'Pancreas','end',12.5)}
+  ${anno(8,468,'Appendix','start',12.5)}
+  ${lead([[330,466],[218,492]])}${anno(392,470,'Rectum','end',12.5)}
+  ${arrow(200,168,90,'#e67e22',0.8)}${arrow(200,232,90,'#e67e22',0.8)}
+  ${arrow(252,338,150,'#e67e22',0.72)}${arrow(202,424,0,'#e67e22',0.68)}
+  ${arrow(126,438,270,'#e67e22',0.68)}${arrow(202,366,0,'#e67e22',0.68)}${arrow(282,438,90,'#e67e22',0.68)}
 </g>
 </svg>`;
 }
